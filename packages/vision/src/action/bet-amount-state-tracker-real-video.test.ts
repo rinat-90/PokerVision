@@ -172,14 +172,6 @@ describe(
                   decoder
                 );
 
-              /*
-               * If there is no chip, we already
-               * know the amount is absent and can
-               * avoid the amount crop/OCR entirely.
-               */
-              const chipDetection =
-                detector.detect;
-
               const amountFrame =
                 await cropFrame(
                   frame,
