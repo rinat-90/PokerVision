@@ -89,6 +89,12 @@ export function parseSessionReviewExport(
 
       selectedHandId:
         parsed.hands[0]?.id ?? null,
+
+      name:
+        typeof parsed.name === "string" &&
+        parsed.name.trim().length > 0
+          ? parsed.name.trim()
+          : "Imported session",
     },
 
     decisionReviewState,

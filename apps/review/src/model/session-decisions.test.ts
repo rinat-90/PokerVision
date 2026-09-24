@@ -61,6 +61,7 @@ function createHand(
 describe("getSessionDecisions", () => {
   it("returns empty for an empty session", () => {
     const session: ReviewSession = {
+      name: "Test session",
       hands: [],
       selectedHandId: null,
     };
@@ -72,6 +73,7 @@ describe("getSessionDecisions", () => {
 
   it("collects decisions from all hands", () => {
     const session: ReviewSession = {
+      name: "Test session",
       hands: [
         createHand(
           "100000",
@@ -145,6 +147,7 @@ describe("getSessionDecisions", () => {
 
   it("preserves hand and decision order", () => {
     const session: ReviewSession = {
+      name: "Test session",
       hands: [
         createHand(
           "A",
@@ -208,6 +211,7 @@ describe("getSessionDecisions", () => {
   });
   it("filters decisions across multiple hands", () => {
     const session: ReviewSession = {
+      name: "Test session",
       hands: [
         createHand(
           "A",

@@ -186,42 +186,38 @@ interface ReviewAppProps {
   sessionDecisions: SessionDecision[];
   sessionResults: SessionHandResult[];
   session: ReviewSession;
-  onImportSession: () => void;
   decisionReviewState: DecisionReviewStateMap;
-  setDecisionReviewState: Dispatch<
-    SetStateAction<DecisionReviewStateMap>
-  >;
+  setDecisionReviewState: Dispatch<SetStateAction<DecisionReviewStateMap>>;
+  onImportSession: () => void;
+  onRenameSession: (name: string,) => void;
   onOpenHand: () => void;
-  onSelectHand: (
-    handId: string,
-  ) => void;
+  onSelectHand: (handId: string,) => void;
   onPreviousHand: () => void;
   onNextHand: () => void;
-  onRemoveHand: (
-    handId: string,
-  ) => void;
+  onRemoveHand: (handId: string,) => void;
   onClearSession: () => void;
 }
 
 export function ReviewApp({
-                            review,
-                            session,
-                            hands,
-                            decisionReviewState,
-                            setDecisionReviewState,
-                            sessionSummary,
-                            sessionInsights,
-                            decisionQuality,
-                            sessionDecisions,
-                            sessionResults,
-                            onOpenHand,
-                            onSelectHand,
-                            onPreviousHand,
-                            onNextHand,
-                            onRemoveHand,
-                            onClearSession,
-                            onImportSession,
-                          }: ReviewAppProps) {
+  review,
+  session,
+  hands,
+  decisionReviewState,
+  setDecisionReviewState,
+  sessionSummary,
+  sessionInsights,
+  decisionQuality,
+  sessionDecisions,
+  sessionResults,
+  onOpenHand,
+  onSelectHand,
+  onPreviousHand,
+  onNextHand,
+  onRemoveHand,
+  onClearSession,
+  onImportSession,
+  onRenameSession,
+}: ReviewAppProps) {
   const [
     decisionFilter,
     setDecisionFilter,
@@ -256,6 +252,44 @@ export function ReviewApp({
   ] = useState<DecisionComparison>(
     createDecisionComparison,
   );
+
+  const [
+    sessionName,
+    setSessionName,
+  ] = useState(session.name);
+
+  useEffect(() => {
+    setSessionName(session.name);
+  }, [session.name]);
+
+  const saveSessionName = () => {
+    const normalizedName =
+      sessionName.trim();
+
+    if (normalizedName.length === 0) {
+      setSessionName(session.name);
+      return;
+    }
+
+    onRenameSession(
+      normalizedName,
+    );
+  };
+
+  const handleSessionNameKeyDown = (
+    event: KeyboardEvent<HTMLInputElement>,
+  ) => {
+    if (event.key === "Enter") {
+      event.preventDefault();
+      event.currentTarget.blur();
+    }
+
+    if (event.key === "Escape") {
+      event.preventDefault();
+      setSessionName(session.name);
+      event.currentTarget.blur();
+    }
+  };
 
   const allActions =
     review.streets.flatMap(
@@ -728,6 +762,24 @@ export function ReviewApp({
           </div>
         </div>
 
+        <div className="session-name">
+          <input
+            className="session-name-input"
+            type="text"
+            value={sessionName}
+            aria-label="Session name"
+            onChange={(event) =>
+              setSessionName(
+                event.target.value,
+              )
+            }
+            onBlur={saveSessionName}
+            onKeyDown={
+              handleSessionNameKeyDown
+            }
+          />
+        </div>
+
         <HandSwitcher
           hands={hands}
           selectedHandId={review.id}
@@ -747,7 +799,7 @@ export function ReviewApp({
           </span>
 
           <button
-            className="secondary-button"
+            className="secondary-button session-secondary-action"
             type="button"
             onClick={onImportSession}
           >
@@ -755,7 +807,7 @@ export function ReviewApp({
           </button>
 
           <button
-            className="secondary-button"
+            className="secondary-button session-secondary-action"
             type="button"
             onClick={exportSession}
           >
@@ -763,7 +815,7 @@ export function ReviewApp({
           </button>
 
           <button
-            className="secondary-button"
+            className="secondary-button session-secondary-action"
             type="button"
             onClick={onClearSession}
           >

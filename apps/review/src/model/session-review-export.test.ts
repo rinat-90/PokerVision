@@ -130,6 +130,7 @@ describe(
       const hand = createHand();
 
       const session: ReviewSession = {
+        name: "Test session",
         hands: [hand],
         selectedHandId: hand.id,
       };
@@ -153,6 +154,10 @@ describe(
           "2026-09-22T12:00:00.000Z",
         );
 
+      expect(
+        result.name,
+      ).toBe("Test session");
+
       expect(result.version).toBe(1);
 
       expect(result.exportedAt).toBe(
@@ -168,14 +173,6 @@ describe(
         completedHands: 1,
         totalNetResult: 1000,
       });
-
-      expect(result.results).toEqual([
-        {
-          handId: "100001",
-          netResult: 1000,
-          cumulativeNetResult: 1000,
-        },
-      ]);
 
       expect(result.results).toEqual([
         {
@@ -205,6 +202,7 @@ describe(
       const hand = createHand();
 
       const session: ReviewSession = {
+        name: "Test session",
         hands: [hand],
         selectedHandId: hand.id,
       };
@@ -226,6 +224,7 @@ describe(
 
     it("serializes export as formatted JSON", () => {
       const session: ReviewSession = {
+        name: "Test session",
         hands: [],
         selectedHandId: null,
       };

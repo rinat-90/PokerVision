@@ -1077,10 +1077,12 @@
 
   .session-decision-item {
     grid-template-columns:
-      minmax(80px, 1fr)
-      90px
-      100px
-      90px;
+      minmax(64px, 1fr)
+      minmax(54px, 0.8fr)
+      minmax(76px, 1fr)
+      auto;
+    gap: 6px;
+    padding: 10px;
   }
 
   .session-decision-item > :nth-child(2),
@@ -1089,6 +1091,17 @@
   .session-decision-item > :nth-child(6),
   .session-decision-item > :nth-child(7) {
     display: none;
+  }
+
+  .session-decision-item > * {
+    min-width: 0;
+  }
+
+  .session-decision-item button {
+    min-width: 0;
+    padding-left: 8px;
+    padding-right: 8px;
+    white-space: nowrap;
   }
 }
 
@@ -2059,4 +2072,92 @@
   color: var(--muted);
   font-size: 13px;
   text-align: center;
+}
+
+
+.session-name {
+  min-width: 0;
+  flex: 1;
+  max-width: 240px;
+}
+
+.session-name-input {
+  width: 100%;
+  min-width: 0;
+  padding: 6px 8px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  transition:
+          border-color 120ms ease,
+          background-color 120ms ease;
+}
+
+.session-name-input:hover {
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+.session-name-input:focus {
+  outline: none;
+  border-color: rgba(255, 255, 255, 0.24);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+
+
+@media (max-width: 600px) {
+  .topbar {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    grid-template-areas:
+      "brand session primary"
+      "switcher switcher switcher";
+    height: auto;
+    padding: 10px 12px;
+    gap: 8px 10px;
+  }
+
+  .brand {
+    grid-area: brand;
+    min-width: 0;
+  }
+
+  .brand-subtitle {
+    display: none;
+  }
+
+  .session-name {
+    grid-area: session;
+    align-self: center;
+    max-width: none;
+  }
+
+  .session-name-input {
+    padding: 5px 6px;
+    font-size: 12px;
+  }
+
+  .hand-switcher {
+    grid-area: switcher;
+    width: 100%;
+    min-width: 0;
+    justify-content: center;
+  }
+
+  .topbar-actions {
+    grid-area: primary;
+  }
+
+  .session-secondary-action,
+  .topbar-actions .status {
+    display: none;
+  }
+
+  .topbar-actions .primary-button {
+    white-space: nowrap;
+  }
 }

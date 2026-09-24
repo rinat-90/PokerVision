@@ -206,11 +206,29 @@ describe(
       ).toEqual({
         hands: [],
         selectedHandId: null,
+        name: "Imported session",
       });
 
       expect(
         imported.decisionReviewState,
       ).toEqual({});
+    });
+    it("restores the session name", () => {
+      const imported =
+        parseSessionReviewExport(
+          JSON.stringify({
+            version: 1,
+            exportedAt:
+              "2026-09-23T00:00:00.000Z",
+            name: "Friday Night Review",
+            hands: [],
+            decisions: [],
+          }),
+        );
+
+      expect(
+        imported.session.name,
+      ).toBe("Friday Night Review");
     });
   },
 );

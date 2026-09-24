@@ -24,6 +24,7 @@ import {
   createReviewSession,
   getSelectedSessionHand,
   removeHandFromSession,
+  renameReviewSession,
   selectNextSessionHand,
   selectPreviousSessionHand,
   selectSessionHand,
@@ -275,6 +276,18 @@ function App() {
     );
   };
 
+  const renameSession = (
+    name: string,
+  ) => {
+    setSession(
+      (currentSession) =>
+        renameReviewSession(
+          currentSession,
+          name,
+        ),
+    );
+  };
+
   return (
     <>
       <input
@@ -299,44 +312,21 @@ function App() {
           review={review}
           hands={session.hands}
           session={session}
-          onImportSession={
-            importSession
-          }
-          sessionSummary={
-            sessionSummary
-          }
-          sessionInsights={
-            sessionInsights
-          }
-          decisionQuality={
-            decisionQuality
-          }
-          sessionDecisions={
-            sessionDecisions
-          }
-          sessionResults={
-            sessionResults
-          }
-          decisionReviewState={
-            decisionReviewState
-          }
-          setDecisionReviewState={
-            setDecisionReviewState
-          }
+          onImportSession={importSession}
+          sessionSummary={sessionSummary}
+          sessionInsights={sessionInsights}
+          decisionQuality={decisionQuality}
+          sessionDecisions={sessionDecisions}
+          sessionResults={sessionResults}
+          decisionReviewState={decisionReviewState}
+          setDecisionReviewState={setDecisionReviewState}
           onOpenHand={openHand}
           onSelectHand={selectHand}
-          onPreviousHand={
-            selectPreviousHand
-          }
-          onNextHand={
-            selectNextHand
-          }
-          onRemoveHand={
-            removeHand
-          }
-          onClearSession={
-            clearSession
-          }
+          onPreviousHand={selectPreviousHand}
+          onNextHand={selectNextHand}
+          onRemoveHand={removeHand}
+          onClearSession={clearSession}
+          onRenameSession={renameSession}
         />
       ) : (
         <main className="app-empty">

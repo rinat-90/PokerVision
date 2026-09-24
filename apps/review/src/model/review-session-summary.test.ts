@@ -136,6 +136,7 @@ function createCompletedHand(
 describe("createReviewSessionSummary", () => {
   it("returns zero totals for an empty session", () => {
     const session: ReviewSession = {
+      name: "Test session",
       hands: [],
       selectedHandId: null,
     };
@@ -157,6 +158,7 @@ describe("createReviewSessionSummary", () => {
 
   it("aggregates summaries across hands", () => {
     const session: ReviewSession = {
+      name: "Test session",
       hands: [
         createHand(
           "100000",
@@ -198,6 +200,7 @@ describe("createReviewSessionSummary", () => {
 
   it("aggregates hero profit and loss across completed hands", () => {
     const session: ReviewSession = {
+      name: "Test session",
       hands: [
         createCompletedHand(
           "win",

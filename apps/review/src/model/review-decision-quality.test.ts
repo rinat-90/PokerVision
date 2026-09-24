@@ -57,6 +57,7 @@ function createHand(
 describe("createReviewDecisionQuality", () => {
   it("returns empty quality for an empty session", () => {
     const session: ReviewSession = {
+      name: "Test session",
       hands: [],
       selectedHandId: null,
     };
@@ -77,6 +78,7 @@ describe("createReviewDecisionQuality", () => {
 
   it("aggregates expected value across analyzed decisions", () => {
     const session: ReviewSession = {
+      name: "Test session",
       hands: [
         createHand(
           "100000",

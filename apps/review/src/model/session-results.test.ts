@@ -143,6 +143,7 @@ function createUnresolvedHand(
 describe("createSessionResults", () => {
   it("returns an empty result for an empty session", () => {
     const session: ReviewSession = {
+      name: "Test session",
       hands: [],
       selectedHandId: null,
     };
@@ -154,6 +155,7 @@ describe("createSessionResults", () => {
 
   it("creates hand results with cumulative profit and loss", () => {
     const session: ReviewSession = {
+      name: "Test session",
       hands: [
         createCompletedHand(
           "100001",
@@ -200,6 +202,7 @@ describe("createSessionResults", () => {
 
   it("skips unresolved hands without treating them as zero", () => {
     const session: ReviewSession = {
+      name: "Test session",
       hands: [
         createCompletedHand(
           "100001",

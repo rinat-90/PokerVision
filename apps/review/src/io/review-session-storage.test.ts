@@ -61,6 +61,43 @@ describe("review session storage", () => {
     ).toEqual(session);
   });
 
+  it("adds a default name to an older stored session", () => {
+    localStorage.setItem(
+      "pokervision.review-session",
+      JSON.stringify({
+        hands: [],
+        selectedHandId: null,
+      }),
+    );
+
+    expect(
+      loadReviewSession(),
+    ).toEqual({
+      hands: [],
+      selectedHandId: null,
+      name: "Untitled session",
+    });
+  });
+
+  it("replaces an empty stored session name with the default", () => {
+    localStorage.setItem(
+      "pokervision.review-session",
+      JSON.stringify({
+        hands: [],
+        selectedHandId: null,
+        name: "   ",
+      }),
+    );
+
+    expect(
+      loadReviewSession(),
+    ).toEqual({
+      hands: [],
+      selectedHandId: null,
+      name: "Untitled session",
+    });
+  });
+
   it("returns null when no session exists", () => {
     expect(
       loadReviewSession(),

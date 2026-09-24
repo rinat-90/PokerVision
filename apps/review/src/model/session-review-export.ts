@@ -34,7 +34,7 @@ export interface SessionReviewExportDecision {
 export interface SessionReviewExport {
   version: 1;
   exportedAt: string;
-
+  name?: string;
   summary: ReturnType<
     typeof createReviewSessionSummary
   >;
@@ -59,6 +59,7 @@ export function createSessionReviewExport(
   return {
     version: 1,
     exportedAt,
+    name: session.name,
 
     summary:
       createReviewSessionSummary(

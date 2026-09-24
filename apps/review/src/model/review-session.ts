@@ -5,12 +5,31 @@ import type {
 export interface ReviewSession {
   hands: HandReview[];
   selectedHandId: string | null;
+  name: string;
 }
 
 export function createReviewSession(): ReviewSession {
   return {
     hands: [],
     selectedHandId: null,
+    name: "Untitled session",
+  };
+}
+
+export function renameReviewSession(
+  session: ReviewSession,
+  name: string,
+): ReviewSession {
+  const normalizedName =
+    name.trim();
+
+  if (normalizedName.length === 0) {
+    return session;
+  }
+
+  return {
+    ...session,
+    name: normalizedName,
   };
 }
 
@@ -35,6 +54,7 @@ export function addHandToSession(
       );
 
   return {
+    ...session,
     hands,
     selectedHandId: hand.id,
   };
@@ -159,6 +179,7 @@ export function removeHandFromSession(
     null;
 
   return {
+    ...session,
     hands,
     selectedHandId:
       nextSelectedHand?.id ?? null,

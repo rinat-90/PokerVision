@@ -90,7 +90,22 @@ export function loadReviewSession():
       return null;
     }
 
-    return parsed as ReviewSession;
+    const session =
+      parsed as Omit<
+        ReviewSession,
+        "name"
+      > & {
+        name?: unknown;
+      };
+
+    return {
+      ...session,
+      name:
+        typeof session.name === "string" &&
+        session.name.trim().length > 0
+          ? session.name.trim()
+          : "Untitled session",
+    };
   } catch {
     return null;
   }

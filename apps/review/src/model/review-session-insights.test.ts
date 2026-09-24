@@ -60,6 +60,7 @@ function createHand(
 describe("createReviewSessionInsights", () => {
   it("returns empty insights for an empty session", () => {
     const session: ReviewSession = {
+      name: "Test session",
       hands: [],
       selectedHandId: null,
     };
@@ -78,6 +79,7 @@ describe("createReviewSessionInsights", () => {
 
   it("aggregates decisions across hands", () => {
     const session: ReviewSession = {
+      name: "Test session",
       hands: [
         createHand(
           "100000",
