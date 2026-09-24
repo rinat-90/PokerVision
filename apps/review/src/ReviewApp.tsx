@@ -106,14 +106,13 @@ import {
   serializeSessionReviewExport,
 } from "./model/session-review-export";
 
-import {formatGameFormat} from "./utils/format";
+import {
+  loadSessionWorkspaceTab,
+  saveSessionWorkspaceTab,
+  type SessionWorkspaceTab,
+} from "./model/session-workspace-tab";
 
-type SessionWorkspaceTab =
-  | "overview"
-  | "decisions"
-  | "results"
-  | "notes"
-  | "compare";
+import {formatGameFormat} from "./utils/format";
 
 interface ReviewAppProps {
   review: HandReview;
@@ -200,8 +199,15 @@ export function ReviewApp({
     sessionWorkspaceTab,
     setSessionWorkspaceTab,
   ] = useState<SessionWorkspaceTab>(
-    "overview",
+    loadSessionWorkspaceTab,
   );
+
+  const selectSessionWorkspaceTab = (
+    tab: SessionWorkspaceTab,
+  ) => {
+    setSessionWorkspaceTab(tab);
+    saveSessionWorkspaceTab(tab);
+  };
 
   useEffect(() => {
     setSessionName(session.name);
@@ -890,7 +896,7 @@ export function ReviewApp({
                 }
                 type="button"
                 onClick={() =>
-                  setSessionWorkspaceTab(tab)
+                  selectSessionWorkspaceTab(tab)
                 }
               >
                 {label}
