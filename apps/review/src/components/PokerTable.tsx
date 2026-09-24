@@ -16,6 +16,8 @@ import {
   CardView
 } from "./CardView";
 
+import "./PokerTable.css";
+
 interface PokerTableProps {
   action: HandReviewAction;
   state: HandReviewDecisionState;
@@ -41,11 +43,11 @@ function formatActionType(
 }
 
 export function PokerTable({
-                             action,
-                             state,
-                             players,
-                             hero
-                           }: PokerTableProps) {
+ action,
+ state,
+ players,
+ hero
+}: PokerTableProps) {
   const displayedState =
     getDisplayedTableState(
       state,

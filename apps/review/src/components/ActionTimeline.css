@@ -1,0 +1,127 @@
+.timeline-panel {
+    margin-top: 16px;
+}
+
+.timeline {
+    padding: 12px;
+}
+
+.timeline-action {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    display: grid;
+    grid-template-columns: 30px 1fr 1fr auto;
+    align-items: center;
+    gap: 12px;
+    background: transparent;
+    color: var(--text-secondary);
+    text-align: left;
+    font: inherit;
+    cursor: pointer;
+}
+
+.timeline-action-active {
+    border-color: var(--accent-border);
+    background: var(--accent-bg);
+}
+
+.timeline-index {
+    width: 24px;
+    height: 24px;
+    border-radius: 6px;
+    display: grid;
+    place-items: center;
+    background: var(--surface-raised);
+    color: var(--text-muted);
+    font-size: 10px;
+}
+
+.timeline-player {
+    font-size: 12px;
+}
+
+.timeline-action strong {
+    color: var(--text-primary);
+    font-size: 12px;
+    text-transform: capitalize;
+}
+
+.timeline-amount {
+    color: var(--text-secondary);
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+}
+
+.timeline-street {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.timeline-street + .timeline-street {
+    margin-top: 18px;
+    padding-top: 18px;
+    border-top: 1px solid var(--border);
+}
+
+.timeline-street-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.timeline-street-header > strong {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+.timeline-board {
+    display: flex;
+    gap: 4px;
+}
+
+.timeline-board .card {
+    width: 25px;
+    height: 32px;
+    font-size: 9px;
+}
+
+.timeline-street-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.timeline-action-analyzed {
+    cursor: pointer;
+}
+
+.timeline-action:disabled {
+    cursor: default;
+    opacity: 0.7;
+}
+
+.timeline-analysis-badge {
+    margin-left: auto;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    opacity: 0.75;
+}
+
+.timeline-navigation {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.timeline-navigation span {
+    min-width: 42px;
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+}

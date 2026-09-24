@@ -1,0 +1,236 @@
+.poker-table {
+    position: relative;
+    min-height: 440px;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+}
+
+.felt {
+    position: relative;
+    width: min(76%, 560px);
+    aspect-ratio: 1.9 / 1;
+    border: 8px solid #24262d;
+    border-radius: 999px;
+    display: grid;
+    place-items: center;
+    background:
+            radial-gradient(
+                    circle at center,
+                    #205c49 0%,
+                    #174737 72%,
+                    #12372c 100%
+            );
+    box-shadow:
+            inset 0 0 0 2px rgba(255, 255, 255, 0.04),
+            0 12px 30px rgba(0, 0, 0, 0.22);
+}
+
+.board-placeholder {
+    color: rgba(255, 255, 255, 0.45);
+    font-size: 11px;
+}
+
+.pot-chip {
+    position: absolute;
+    bottom: 25%;
+    min-width: 34px;
+    padding: 5px 8px;
+    border-radius: 999px;
+    background: rgba(9, 13, 12, 0.72);
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 700;
+    text-align: center;
+}
+
+.table-seat {
+    position: absolute;
+    z-index: 3;
+    width: 132px;
+}
+
+.table-player {
+    position: relative;
+    min-height: 58px;
+    padding: 9px 11px;
+    border: 1px solid var(--border-strong);
+    border-radius: 9px;
+    background: #202229;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.24);
+}
+
+.table-player-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+}
+
+.table-player-header strong {
+    overflow: hidden;
+    color: #f3f4f6;
+    font-size: 11px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.table-player-header span {
+    flex-shrink: 0;
+    color: #858b98;
+    font-size: 9px;
+    font-weight: 700;
+}
+
+.table-player-stack {
+    margin-top: 4px;
+    color: #b6bbc5;
+    font-size: 10px;
+}
+
+.table-player-action {
+    margin-top: 5px;
+    color: var(--accent-light);
+    font-size: 10px;
+    font-weight: 750;
+}
+
+.table-player-status {
+    margin-top: 5px;
+    color: var(--muted);
+    font-size: 9px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.table-seat-folded {
+    opacity: 0.42;
+}
+
+.table-seat-acting .table-player {
+    border-color: var(--accent);
+}
+
+.table-seat-hero .table-player {
+    box-shadow:
+            0 0 0 1px var(--accent),
+            0 8px 20px rgba(0, 0, 0, 0.24);
+}
+
+.table-bet {
+    position: absolute;
+    z-index: 4;
+    min-width: 34px;
+    padding: 4px 7px;
+    border-radius: 999px;
+    background: #111827;
+    color: #ffffff;
+    font-size: 10px;
+    font-weight: 750;
+    text-align: center;
+}
+
+.table-hole-cards {
+    position: absolute;
+    left: 50%;
+    top: -37px;
+    display: flex;
+    gap: 3px;
+    transform: translateX(-50%);
+}
+
+.table-hole-cards .card {
+    width: 27px;
+    height: 35px;
+    font-size: 10px;
+}
+
+.seat-bottom {
+    left: 50%;
+    bottom: 20px;
+    transform: translateX(-50%);
+}
+
+.seat-bottom .table-bet {
+    left: 50%;
+    top: -66px;
+    transform: translateX(-50%);
+}
+
+.seat-bottom-left {
+    left: 20px;
+    bottom: 78px;
+}
+
+.seat-bottom-left .table-bet {
+    right: -48px;
+    top: -20px;
+}
+
+.seat-top-left {
+    left: 20px;
+    top: 78px;
+}
+
+.seat-top-left .table-bet {
+    right: -48px;
+    bottom: -20px;
+}
+
+.seat-top {
+    left: 50%;
+    top: 20px;
+    transform: translateX(-50%);
+}
+
+.seat-top .table-bet {
+    left: 50%;
+    bottom: -38px;
+    transform: translateX(-50%);
+}
+
+.seat-top-right {
+    right: 20px;
+    top: 78px;
+}
+
+.seat-top-right .table-bet {
+    left: -48px;
+    bottom: -20px;
+}
+
+.seat-bottom-right {
+    right: 20px;
+    bottom: 78px;
+}
+
+.seat-bottom-right .table-bet {
+    left: -48px;
+    top: -20px;
+}
+
+.table-player-winner {
+    margin-top: 8px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.board {
+    display: flex;
+    gap: 6px;
+}
+
+.board .card {
+    width: 38px;
+    height: 50px;
+}
+
+@media (max-width: 600px) {
+    .poker-table {
+        min-height: 360px;
+    }
+
+    .felt {
+        width: 88%;
+    }
+}

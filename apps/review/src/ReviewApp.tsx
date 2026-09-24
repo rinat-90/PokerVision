@@ -9,91 +9,50 @@ import type {
   SetStateAction,
 } from "react";
 
-import type {
-  HandReview,
-} from "@poker-vision/hand-review";
+import type {HandReview} from "@poker-vision/hand-review";
 
-import type {
-  ReviewSessionSummary,
-} from "./model/review-session-summary";
+import type {ReviewSessionSummary} from "./model/review-session-summary";
 
-import {
-  ActionTimeline,
-} from "./components/ActionTimeline";
+import {ActionTimeline} from "./components/ActionTimeline";
 
-import {
-  AnalysisPanel,
-} from "./components/AnalysisPanel";
+import {AnalysisPanel} from "./components/AnalysisPanel";
 
-import {
-  HandSwitcher,
-} from "./components/HandSwitcher";
+import {HandSwitcher} from "./components/HandSwitcher";
 
-import {
-  PokerTable,
-} from "./components/PokerTable";
+import {PokerTable} from "./components/PokerTable";
 
-import {
-  SessionSummary,
-} from "./components/SessionSummary";
+import {SessionSummary} from "./components/SessionSummary";
 
-import type {
-  ReviewSessionInsights,
-} from "./model/review-session-insights";
+import type {ReviewSessionInsights} from "./model/review-session-insights";
 
-import {
-  SessionInsights,
-} from "./components/SessionInsights";
+import {SessionInsights} from "./components/SessionInsights";
 
-import type {
-  ReviewDecisionQuality,
-} from "./model/review-decision-quality";
+import type {ReviewDecisionQuality} from "./model/review-decision-quality";
 
-import {
-  DecisionQualitySummary,
-} from "./components/DecisionQualitySummary";
+import {DecisionQualitySummary} from "./components/DecisionQualitySummary";
 
-import {
-  DecisionFilters,
-} from "./components/DecisionFilters";
+import {DecisionFilters} from "./components/DecisionFilters";
 
-import {
-  createDecisionFilter,
-  filterDecisions,
-} from "./model/decision-filter";
+import {createDecisionFilter, filterDecisions} from "./model/decision-filter";
 
-import {
-  SessionDecisionBrowser,
-} from "./components/SessionDecisionBrowser";
+import {SessionDecisionBrowser} from "./components/SessionDecisionBrowser";
 
-import type {
-  SessionDecision,
-} from "./model/session-decisions";
+import type {SessionDecision} from "./model/session-decisions";
 
-import {
-  filterSessionDecisions,
-} from "./model/session-decisions";
+import {filterSessionDecisions} from "./model/session-decisions";
 
-import {
-  sortSessionDecisions,
-} from "./model/session-decision-sort";
+import {sortSessionDecisions} from "./model/session-decision-sort";
 
-import type {
-  SessionDecisionSort,
-} from "./model/session-decision-sort";
+import type {SessionDecisionSort} from "./model/session-decision-sort";
 
 import {
   createDecisionEvSummary,
   filterSessionDecisionsByEv,
 } from "./model/session-decision-ev";
 
-import type {
-  DecisionEvBucket,
-} from "./model/session-decision-ev";
+import type {DecisionEvBucket} from "./model/session-decision-ev";
 
-import {
-  DecisionDetailPanel,
-} from "./components/DecisionDetailPanel";
+import {DecisionDetailPanel} from "./components/DecisionDetailPanel";
 
 import {
   clearDecisionComparison,
@@ -101,17 +60,11 @@ import {
   selectComparisonDecision,
 } from "./model/decision-comparison";
 
-import {
-  DecisionComparisonPanel,
-} from "./components/DecisionComparisonPanel";
+import {DecisionComparisonPanel} from "./components/DecisionComparisonPanel";
 
-import type {
-  DecisionComparison,
-} from "./model/decision-comparison";
+import type {DecisionComparison} from "./model/decision-comparison";
 
-import type {
-  DecisionReviewStateMap,
-} from "./model/decision-review-state";
+import type {DecisionReviewStateMap} from "./model/decision-review-state";
 
 import {
   getDecisionReviewState,
@@ -119,63 +72,48 @@ import {
   updateDecisionReviewed,
 } from "./model/decision-review-state";
 
-import {
-  ShowdownTable,
-} from "./components/ShowdownTable";
+import {ShowdownTable} from "./components/ShowdownTable";
 
-import {
-  HandResultSummary,
-} from "./components/HandResultSummary";
+import {HandResultSummary} from "./components/HandResultSummary";
 
-import {
-  createHandResult,
-} from "./model/hand-result";
+import {createHandResult} from "./model/hand-result";
 
-import type {
-  SessionHandResult,
-} from "./model/session-results";
+import type {SessionHandResult} from "./model/session-results";
 
-import {
-  SessionResults,
-} from "./components/SessionResults";
+import {SessionResults} from "./components/SessionResults";
 
 import {
   createSessionReviewCompletion,
   getNextUnreviewedDecision,
 } from "./model/session-review-completion";
 
-import {
-  SessionReviewCompletion,
-} from "./components/SessionReviewCompletion";
+import {SessionReviewCompletion} from "./components/SessionReviewCompletion";
 
-import type {
-  SessionReviewFilter,
-} from "./model/session-review-filter";
+import type {SessionReviewFilter} from "./model/session-review-filter";
 
-import {
-  filterSessionDecisionsByReview,
-} from "./model/session-review-filter";
+import {filterSessionDecisionsByReview} from "./model/session-review-filter";
 
-import {
-  createSessionReviewNotes,
-} from "./model/session-review-notes";
+import {createSessionReviewNotes} from "./model/session-review-notes";
 
-import {
-  SessionReviewNotes,
-} from "./components/SessionReviewNotes";
+import {SessionReviewNotes} from "./components/SessionReviewNotes";
 
-import type {
-  ReviewSession,
-} from "./model/review-session";
+import type {ReviewSession} from "./model/review-session";
+
+import {SessionMenu} from "./components/SessionMenu";
 
 import {
   createSessionReviewExport,
   serializeSessionReviewExport,
 } from "./model/session-review-export";
 
-import {
-  formatGameFormat,
-} from "./utils/format";
+import {formatGameFormat} from "./utils/format";
+
+type SessionWorkspaceTab =
+  | "overview"
+  | "decisions"
+  | "results"
+  | "notes"
+  | "compare";
 
 interface ReviewAppProps {
   review: HandReview;
@@ -257,6 +195,13 @@ export function ReviewApp({
     sessionName,
     setSessionName,
   ] = useState(session.name);
+
+  const [
+    sessionWorkspaceTab,
+    setSessionWorkspaceTab,
+  ] = useState<SessionWorkspaceTab>(
+    "overview",
+  );
 
   useEffect(() => {
     setSessionName(session.name);
@@ -731,8 +676,8 @@ export function ReviewApp({
     anchor.href = url;
     anchor.download =
       `pokervision-session-${new Date()
-  .toISOString()
-  .slice(0, 10)}.review.json`;
+        .toISOString()
+        .slice(0, 10)}.review.json`;
 
     anchor.click();
 
@@ -790,150 +735,47 @@ export function ReviewApp({
         />
 
         <div className="topbar-actions">
-          <span className="status">
-            {
-              review.summary
-                .analyzedDecisionPoints
-            }{" "}
-            analyzed
-          </span>
+  <span className="status">
+    {
+      review.summary
+        .analyzedDecisionPoints
+    }{" "}
+    analyzed
+  </span>
 
           <button
-            className="secondary-button session-secondary-action"
-            type="button"
-            onClick={onImportSession}
-          >
-            Import session
-          </button>
-
-          <button
-            className="secondary-button session-secondary-action"
-            type="button"
-            onClick={exportSession}
-          >
-            Export session
-          </button>
-
-          <button
-            className="secondary-button session-secondary-action"
-            type="button"
-            onClick={onClearSession}
-          >
-            Clear session
-          </button>
-
-          <button
-            className="primary-button"
+            className="primary-button open-hand-button"
             type="button"
             onClick={onOpenHand}
+            aria-label="Open hand"
+            title="Open hand"
           >
-            Open hand
+  <span className="open-hand-button-label">
+    Open hand
+  </span>
+
+            <svg
+              className="open-hand-button-icon"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+            >
+              <path
+                d="M3 7.5A1.5 1.5 0 0 1 4.5 6H9l2 2h8.5A1.5 1.5 0 0 1 21 9.5v8A1.5 1.5 0 0 1 19.5 19h-15A1.5 1.5 0 0 1 3 17.5v-10Z"
+              />
+            </svg>
           </button>
+
+          <SessionMenu
+            onImport={onImportSession}
+            onExport={exportSession}
+            onClear={onClearSession}
+          />
         </div>
       </header>
 
       <main className="workspace">
 
         <section className="review">
-          <SessionSummary
-            summary={sessionSummary}
-          />
-
-          <SessionResults
-            results={sessionResults}
-            activeHandId={review.id}
-            onSelectHand={onSelectHand}
-          />
-
-          <SessionInsights
-            insights={sessionInsights}
-          />
-
-          <DecisionQualitySummary
-            quality={decisionQuality}
-          />
-
-          <SessionReviewCompletion
-            completion={reviewCompletion}
-            onNextUnreviewed={
-              handleNextUnreviewed
-            }
-          />
-
-          <SessionReviewNotes
-            notes={reviewNotes}
-            onSelectDecision={
-              selectSessionDecision
-            }
-          />
-
-          <SessionDecisionBrowser
-            decisions={
-              sortedSessionDecisions
-            }
-            sort={sessionDecisionSort}
-            evSummary={decisionEvSummary}
-            evBucket={decisionEvBucket}
-            comparisonActionIndexes={
-              comparisonActionIndexes
-            }
-            onEvBucketChange={
-              setDecisionEvBucket
-            }
-            activeHandId={review.id}
-            activeActionIndex={
-              activeActionIndex
-            }
-            reviewFilter={
-              sessionReviewFilter
-            }
-            onReviewFilterChange={
-              setSessionReviewFilter
-            }
-            onSelectDecision={
-              selectSessionDecision
-            }
-            onToggleComparison={
-              toggleComparisonDecision
-            }
-            onSortChange={
-              setSessionDecisionSort
-            }
-            decisionReviewState={
-              decisionReviewState
-            }
-          />
-
-          <DecisionComparisonPanel
-            left={decisionComparison.left}
-            right={decisionComparison.right}
-            leftReview={comparisonLeftReview}
-            rightReview={comparisonRightReview}
-            onClear={clearComparison}
-          />
-
-          <DecisionDetailPanel
-            decision={activeDecision}
-            reviewState={
-              activeDecisionReviewState
-            }
-            onReviewedChange={
-              handleReviewedChange
-            }
-            onNoteChange={
-              handleNoteChange
-            }
-          />
-
-          <DecisionFilters
-            filter={decisionFilter}
-            streets={streets}
-            actions={actions}
-            onChange={
-              setDecisionFilter
-            }
-          />
-
           <div className="review-header">
             <div>
               <div className="eyebrow">
@@ -953,7 +795,6 @@ export function ReviewApp({
             <div className="hand-summary">
               <div>
                 <span>Game</span>
-
                 <strong>
                   {formatGameFormat(
                     review.gameFormat,
@@ -963,7 +804,6 @@ export function ReviewApp({
 
               <div>
                 <span>Blinds</span>
-
                 <strong>
                   {review.blinds.smallBlind}
                   {" / "}
@@ -973,19 +813,12 @@ export function ReviewApp({
 
               <div>
                 <span>Hero</span>
-
                 <strong>
                   {hero?.position ?? "—"}
                 </strong>
               </div>
             </div>
           </div>
-
-          {handResult !== undefined ? (
-            <HandResultSummary
-              result={handResult}
-            />
-          ) : null}
 
           {activeAction !== undefined ? (
             <>
@@ -1019,21 +852,11 @@ export function ReviewApp({
 
               <ActionTimeline
                 review={review}
-                activeActionIndex={
-                  activeActionIndex
-                }
-                showdownSelected={
-                  showdownSelected
-                }
-                visibleActionIndexes={
-                  visibleActionIndexes
-                }
-                onSelectAction={
-                  selectAction
-                }
-                onSelectShowdown={
-                  selectShowdown
-                }
+                activeActionIndex={activeActionIndex}
+                showdownSelected={showdownSelected}
+                visibleActionIndexes={visibleActionIndexes}
+                onSelectAction={selectAction}
+                onSelectShowdown={selectShowdown}
               />
             </>
           ) : (
@@ -1041,6 +864,152 @@ export function ReviewApp({
               No actions found.
             </section>
           )}
+
+          {handResult !== undefined ? (
+            <HandResultSummary result={handResult} />
+          ) : null}
+          <nav
+            className="session-workspace-tabs"
+            aria-label="Session workspace"
+          >
+            {(
+              [
+                ["overview", "Overview"],
+                ["decisions", "Decisions"],
+                ["results", "Results"],
+                ["notes", "Notes"],
+                ["compare", "Compare"],
+              ] as const
+            ).map(([tab, label]) => (
+              <button
+                key={tab}
+                className={
+                  sessionWorkspaceTab === tab
+                    ? "session-workspace-tab session-workspace-tab-active"
+                    : "session-workspace-tab"
+                }
+                type="button"
+                onClick={() =>
+                  setSessionWorkspaceTab(tab)
+                }
+              >
+                {label}
+              </button>
+            ))}
+          </nav>
+
+          <div className="session-workspace-content">
+            {sessionWorkspaceTab === "overview" ? (
+              <>
+                <SessionSummary
+                  summary={sessionSummary}
+                />
+
+                <SessionInsights
+                  insights={sessionInsights}
+                />
+
+                <DecisionQualitySummary
+                  quality={decisionQuality}
+                />
+
+                <SessionReviewCompletion
+                  completion={reviewCompletion}
+                  onNextUnreviewed={
+                    handleNextUnreviewed
+                  }
+                />
+              </>
+            ) : null}
+
+            {sessionWorkspaceTab === "decisions" ? (
+              <>
+                <DecisionFilters
+                  filter={decisionFilter}
+                  streets={streets}
+                  actions={actions}
+                  onChange={setDecisionFilter}
+                />
+
+                <SessionDecisionBrowser
+                  decisions={
+                    sortedSessionDecisions
+                  }
+                  sort={sessionDecisionSort}
+                  evSummary={decisionEvSummary}
+                  evBucket={decisionEvBucket}
+                  comparisonActionIndexes={
+                    comparisonActionIndexes
+                  }
+                  onEvBucketChange={
+                    setDecisionEvBucket
+                  }
+                  activeHandId={review.id}
+                  activeActionIndex={
+                    activeActionIndex
+                  }
+                  reviewFilter={
+                    sessionReviewFilter
+                  }
+                  onReviewFilterChange={
+                    setSessionReviewFilter
+                  }
+                  onSelectDecision={
+                    selectSessionDecision
+                  }
+                  onToggleComparison={
+                    toggleComparisonDecision
+                  }
+                  onSortChange={
+                    setSessionDecisionSort
+                  }
+                  decisionReviewState={
+                    decisionReviewState
+                  }
+                />
+
+                <DecisionDetailPanel
+                  decision={activeDecision}
+                  reviewState={
+                    activeDecisionReviewState
+                  }
+                  onReviewedChange={
+                    handleReviewedChange
+                  }
+                  onNoteChange={
+                    handleNoteChange
+                  }
+                />
+              </>
+            ) : null}
+
+            {sessionWorkspaceTab === "results" ? (
+              <SessionResults
+                results={sessionResults}
+                activeHandId={review.id}
+                onSelectHand={onSelectHand}
+              />
+            ) : null}
+
+            {sessionWorkspaceTab === "notes" ? (
+              <SessionReviewNotes
+                notes={reviewNotes}
+                onSelectDecision={
+                  selectSessionDecision
+                }
+              />
+            ) : null}
+
+            {sessionWorkspaceTab === "compare" ? (
+              <DecisionComparisonPanel
+                left={decisionComparison.left}
+                right={decisionComparison.right}
+                leftReview={comparisonLeftReview}
+                rightReview={comparisonRightReview}
+                onClear={clearComparison}
+              />
+            ) : null}
+          </div>
         </section>
       </main>
     </div>

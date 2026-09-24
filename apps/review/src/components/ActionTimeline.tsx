@@ -2,6 +2,8 @@ import type {
   HandReview,
 } from "@poker-vision/hand-review";
 
+import "./ActionTimeline.css";
+
 import {
   formatAction,
   formatStreet,
@@ -25,13 +27,13 @@ interface ActionTimelineProps {
 }
 
 export function ActionTimeline({
-                                 review,
-                                 activeActionIndex,
-                                 showdownSelected = false,
-                                 visibleActionIndexes,
-                                 onSelectAction,
-                                 onSelectShowdown,
-                               }: ActionTimelineProps) {
+ review,
+ activeActionIndex,
+ showdownSelected = false,
+ visibleActionIndexes,
+ onSelectAction,
+ onSelectShowdown,
+}: ActionTimelineProps) {
   const isVisible = (
     actionIndex: number,
   ) =>

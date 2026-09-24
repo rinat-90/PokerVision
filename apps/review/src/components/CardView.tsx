@@ -2,6 +2,8 @@ import type {
   Card
 } from "@poker-vision/poker-engine";
 
+import "./CardView.css";
+
 import {
   formatCard
 } from "../utils/format";
