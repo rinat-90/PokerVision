@@ -112,6 +112,11 @@ import {
   type SessionWorkspaceTab,
 } from "./model/session-workspace-tab";
 
+import {
+  getReviewKeyboardAction,
+  shouldIgnoreReviewShortcut,
+} from "./model/review-keyboard-shortcuts";
+
 import {formatGameFormat} from "./utils/format";
 
 interface ReviewAppProps {
@@ -633,6 +638,61 @@ export function ReviewApp({
   }, [
     decisionFilter,
     review.id,
+  ]);
+
+  useEffect(() => {
+    const handleKeyDown = (
+      event: globalThis.KeyboardEvent,
+    ) => {
+      if (
+        event.metaKey ||
+        event.ctrlKey ||
+        event.altKey ||
+        shouldIgnoreReviewShortcut(
+          event.target,
+        )
+      ) {
+        return;
+      }
+
+      const action =
+        getReviewKeyboardAction(
+          event.key,
+        );
+
+      if (action === null) {
+        return;
+      }
+
+      event.preventDefault();
+
+      if (
+        action.type ===
+        "select-workspace-tab"
+      ) {
+        selectSessionWorkspaceTab(
+          action.tab,
+        );
+
+        return;
+      }
+
+      handleNextUnreviewed();
+    };
+
+    window.addEventListener(
+      "keydown",
+      handleKeyDown,
+    );
+
+    return () => {
+      window.removeEventListener(
+        "keydown",
+        handleKeyDown,
+      );
+    };
+  }, [
+    handleNextUnreviewed,
   ]);
 
   const comparisonLeftReview =
