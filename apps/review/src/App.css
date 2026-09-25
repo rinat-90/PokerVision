@@ -1517,6 +1517,29 @@
   font-size: 12px;
 }
 
+.session-review-completion-footer
+.secondary-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.review-shortcut {
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  display: inline-grid;
+  place-items: center;
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text-muted);
+  font: inherit;
+  font-size: 10px;
+  line-height: 1;
+}
+
 @media (max-width: 800px) {
   .session-review-completion-footer {
     align-items: stretch;
@@ -1786,6 +1809,33 @@
     -webkit-overflow-scrolling: touch;
   }
 
+  .session-workspace-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .workspace-shortcut {
+    min-width: 18px;
+    height: 18px;
+    padding: 0 4px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    display: inline-grid;
+    place-items: center;
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--text-muted);
+    font: inherit;
+    font-size: 10px;
+    line-height: 1;
+  }
+
+  .session-workspace-tab-active
+  .workspace-shortcut {
+    border-color: var(--accent-border);
+    color: var(--accent-light);
+  }
+
   .session-workspace-tabs::-webkit-scrollbar {
     display: none;
   }
@@ -1933,4 +1983,13 @@
   .open-hand-button-icon {
     display: block;
   }
+
+  .workspace-shortcut {
+    display: none;
+  }
+
+  .review-shortcut {
+    display: none;
+  }
+
 }

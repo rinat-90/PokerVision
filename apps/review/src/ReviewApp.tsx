@@ -940,13 +940,13 @@ export function ReviewApp({
           >
             {(
               [
-                ["overview", "Overview"],
-                ["decisions", "Decisions"],
-                ["results", "Results"],
-                ["notes", "Notes"],
-                ["compare", "Compare"],
+                ["overview", "Overview", "1"],
+                ["decisions", "Decisions", "2"],
+                ["results", "Results", "3"],
+                ["notes", "Notes", "4"],
+                ["compare", "Compare", "5"],
               ] as const
-            ).map(([tab, label]) => (
+            ).map(([tab, label, shortcut]) => (
               <button
                 key={tab}
                 className={
@@ -959,7 +959,11 @@ export function ReviewApp({
                   selectSessionWorkspaceTab(tab)
                 }
               >
-                {label}
+                <span>{label}</span>
+
+                <kbd className="workspace-shortcut">
+                  {shortcut}
+                </kbd>
               </button>
             ))}
           </nav>

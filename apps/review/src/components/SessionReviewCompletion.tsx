@@ -57,11 +57,15 @@ export function SessionReviewCompletion({
 
         {!complete && (
           <button
-            type="button"
             className="secondary-button"
+            type="button"
             onClick={onNextUnreviewed}
           >
-            Next unreviewed
+            <span>Next unreviewed</span>
+
+            <kbd className="review-shortcut">
+              N
+            </kbd>
           </button>
         )}
       </div>
