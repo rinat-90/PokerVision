@@ -137,6 +137,7 @@ interface ReviewAppProps {
   sessionResults: SessionHandResult[];
   session: ReviewSession;
   decisionReviewState: DecisionReviewStateMap;
+  error: string | null;
   setDecisionReviewState: Dispatch<SetStateAction<DecisionReviewStateMap>>;
   onImportSession: () => void;
   onRenameSession: (name: string,) => void;
@@ -153,6 +154,7 @@ export function ReviewApp({
   session,
   hands,
   decisionReviewState,
+  error,
   setDecisionReviewState,
   sessionSummary,
   sessionInsights,
@@ -915,6 +917,21 @@ export function ReviewApp({
           />
         </div>
       </header>
+
+      {error !== null ? (
+        <div
+          className="review-error"
+          role="alert"
+        >
+          <strong>
+            Something went wrong
+          </strong>
+
+          <span>
+      {error}
+    </span>
+        </div>
+      ) : null}
 
       <main className="workspace">
 

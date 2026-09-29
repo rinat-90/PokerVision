@@ -309,6 +309,7 @@ function App() {
 
       {review !== null ? (
         <ReviewApp
+          error={error}
           review={review}
           hands={session.hands}
           session={session}

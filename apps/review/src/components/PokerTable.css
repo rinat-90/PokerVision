@@ -228,9 +228,24 @@
 @media (max-width: 600px) {
     .poker-table {
         min-height: 360px;
+        padding-inline: 8px;
     }
 
     .felt {
-        width: 88%;
+        width: 84%;
+    }
+
+    .table-seat {
+        width: 130px;
+    }
+
+    .seat-bottom-left,
+    .seat-top-left {
+        left: 12px;
+    }
+
+    .seat-top-right,
+    .seat-bottom-right {
+        right: 12px;
     }
 }

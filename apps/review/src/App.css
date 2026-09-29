@@ -1993,3 +1993,35 @@
   }
 
 }
+
+
+.review-error {
+  width: min(1180px, calc(100% - 32px));
+  margin: 16px auto 0;
+  padding: 12px 16px;
+  border: 1px solid #7f3540;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(127, 53, 64, 0.12);
+  font-size: 13px;
+}
+
+.review-error strong {
+  flex: 0 0 auto;
+}
+
+.review-error span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 600px) {
+  .review-error {
+    width: calc(100% - 24px);
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 4px;
+  }
+}
