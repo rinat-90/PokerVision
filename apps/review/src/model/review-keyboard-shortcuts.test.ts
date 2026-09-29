@@ -41,6 +41,34 @@ describe("review keyboard shortcuts", () => {
     });
   });
 
+  it("maps j to previous decision", () => {
+    expect(
+      getReviewKeyboardAction("j"),
+    ).toEqual({
+      type: "previous-decision",
+    });
+
+    expect(
+      getReviewKeyboardAction("J"),
+    ).toEqual({
+      type: "previous-decision",
+    });
+  });
+
+  it("maps k to next decision", () => {
+    expect(
+      getReviewKeyboardAction("k"),
+    ).toEqual({
+      type: "next-decision",
+    });
+
+    expect(
+      getReviewKeyboardAction("K"),
+    ).toEqual({
+      type: "next-decision",
+    });
+  });
+
   it("ignores unknown keys", () => {
     expect(
       getReviewKeyboardAction("x"),

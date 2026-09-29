@@ -8,6 +8,12 @@ export type ReviewKeyboardAction =
   tab: SessionWorkspaceTab;
 }
   | {
+  type: "previous-decision";
+}
+  | {
+  type: "next-decision";
+}
+  | {
   type: "next-unreviewed";
 };
 
@@ -48,6 +54,16 @@ export function getReviewKeyboardAction(
     case "n":
       return {
         type: "next-unreviewed",
+      };
+
+    case "j":
+      return {
+        type: "previous-decision",
+      };
+
+    case "k":
+      return {
+        type: "next-decision",
       };
 
     default:

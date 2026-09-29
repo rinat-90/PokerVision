@@ -117,6 +117,10 @@ import {
   shouldIgnoreReviewShortcut,
 } from "./model/review-keyboard-shortcuts";
 
+import {
+  getAdjacentSessionDecision,
+} from "./model/session-decision-navigation";
+
 import {formatGameFormat} from "./utils/format";
 
 interface ReviewAppProps {
@@ -534,6 +538,42 @@ export function ReviewApp({
     );
   };
 
+  const handlePreviousDecision = () => {
+    const previousDecision =
+      getAdjacentSessionDecision(
+        sessionDecisions,
+        activeSessionDecision ?? null,
+        "previous",
+      );
+
+    if (previousDecision === null) {
+      return;
+    }
+
+    selectSessionDecision(
+      previousDecision.handId,
+      previousDecision.decision.actionIndex,
+    );
+  }
+
+  const handleNextDecision = () => {
+    const nextDecision =
+      getAdjacentSessionDecision(
+        sessionDecisions,
+        activeSessionDecision ?? null,
+        "next",
+      );
+
+    if (nextDecision === null) {
+      return;
+    }
+
+    selectSessionDecision(
+      nextDecision.handId,
+      nextDecision.decision.actionIndex,
+    );
+  };
+
   const handleKeyDown = (
     event: KeyboardEvent<HTMLDivElement>,
   ) => {
@@ -581,8 +621,6 @@ export function ReviewApp({
       }
     }
   };
-
-
 
   useEffect(() => {
     const pendingActionIndex =
@@ -677,6 +715,24 @@ export function ReviewApp({
         return;
       }
 
+      if (
+        action.type ===
+        "previous-decision"
+      ) {
+        handlePreviousDecision();
+        return;
+      }
+
+      if (
+        action.type ===
+        "next-decision"
+      ) {
+        handleNextDecision();
+        return;
+      }
+
+      handleNextUnreviewed();
+
       handleNextUnreviewed();
     };
 
@@ -693,6 +749,8 @@ export function ReviewApp({
     };
   }, [
     handleNextUnreviewed,
+    handlePreviousDecision,
+    handleNextDecision,
   ]);
 
   const comparisonLeftReview =
