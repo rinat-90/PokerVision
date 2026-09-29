@@ -151,13 +151,23 @@ export function ActionTimeline({
     <section className="panel timeline-panel">
       <div className="panel-header">
         <div>
-          <span className="panel-label">
-            Timeline
-          </span>
+  <span className="panel-label">
+    Timeline
+  </span>
 
-          <h2>
-            Hand actions
-          </h2>
+          <div className="timeline-title-row">
+            <h2>
+              Hand actions
+            </h2>
+
+            <span className="decision-navigation-hint">
+      <kbd>J</kbd>
+      <span>Previous decision</span>
+
+      <kbd>K</kbd>
+      <span>Next decision</span>
+    </span>
+          </div>
         </div>
 
         <div className="timeline-navigation">
