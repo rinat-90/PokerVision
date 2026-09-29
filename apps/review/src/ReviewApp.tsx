@@ -102,6 +102,10 @@ import type {ReviewSession} from "./model/review-session";
 import {SessionMenu} from "./components/SessionMenu";
 
 import {
+  DecisionNavigation,
+} from "./components/DecisionNavigation";
+
+import {
   createSessionReviewExport,
   serializeSessionReviewExport,
 } from "./model/session-review-export";
@@ -375,6 +379,21 @@ export function ReviewApp({
         decision: activeDecision,
       }
       : undefined;
+
+  const activeSessionDecisionIndex =
+    activeSessionDecision === undefined
+      ? -1
+      : sessionDecisions.findIndex(
+        ({ handId, decision }) =>
+          handId === activeSessionDecision.handId &&
+          decision.actionIndex ===
+          activeSessionDecision.decision.actionIndex,
+      );
+
+  const sessionDecisionPosition =
+    activeSessionDecisionIndex >= 0
+      ? activeSessionDecisionIndex + 1
+      : 0;
 
   const activeDecisionReviewState =
     activeSessionDecision !== undefined
@@ -981,6 +1000,21 @@ export function ReviewApp({
                 visibleActionIndexes={visibleActionIndexes}
                 onSelectAction={selectAction}
                 onSelectShowdown={selectShowdown}
+              />
+
+              <DecisionNavigation
+                position={sessionDecisionPosition}
+                total={sessionDecisions.length}
+                hasPrevious={
+                  activeSessionDecisionIndex > 0
+                }
+                hasNext={
+                  activeSessionDecisionIndex >= 0 &&
+                  activeSessionDecisionIndex <
+                  sessionDecisions.length - 1
+                }
+                onPrevious={handlePreviousDecision}
+                onNext={handleNextDecision}
               />
             </>
           ) : (
