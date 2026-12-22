@@ -1,0 +1,100 @@
+{
+  "id": "06-check-raise",
+  "title": "Check-raise on the flop, bettor folds",
+  "covers": [
+    "check and raise",
+    "hand ending without showdown",
+    "uncalled bet returned"
+  ],
+  "smallBlind": 50,
+  "bigBlind": 100,
+  "seats": {
+    "1": [
+      "Hero",
+      10000
+    ],
+    "2": [
+      "Marlow",
+      10000
+    ],
+    "3": [
+      "Juniper",
+      10000
+    ],
+    "4": [
+      "Okafor",
+      10000
+    ],
+    "5": [
+      "Sasha",
+      10000
+    ],
+    "6": [
+      "Delgado",
+      10000
+    ]
+  },
+  "button": 6,
+  "hero": 1,
+  "hole": {
+    "1": "Td6s"
+  },
+  "board": "Jc7d2h4s9c",
+  "actions": [
+    "s3 raise 300",
+    "s4 fold",
+    "s5 fold",
+    "s6 fold",
+    "s1 fold",
+    "s2 call",
+    "s2 check",
+    "s3 bet 350",
+    "s2 raise 1050",
+    "s3 fold"
+  ],
+  "expected": {
+    "endStreet": "flop",
+    "showdown": false,
+    "board": "Jc 7d 2h",
+    "uncalled": [
+      {
+        "seat": 2,
+        "amount": 700
+      }
+    ],
+    "pots": [
+      {
+        "amount": 1350,
+        "eligible": [
+          2
+        ],
+        "winners": [
+          2
+        ]
+      }
+    ],
+    "payouts": {
+      "2": 1350
+    },
+    "finalStacks": {
+      "1": 9950,
+      "2": 10700,
+      "3": 9350,
+      "4": 10000,
+      "5": 10000,
+      "6": 10000
+    },
+    "labels": [
+      "Raise to 300",
+      "Fold",
+      "Fold",
+      "Fold",
+      "Fold",
+      "Call 200",
+      "Check",
+      "Bet 350",
+      "Raise to 1,050",
+      "Fold"
+    ]
+  }
+}

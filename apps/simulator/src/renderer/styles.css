@@ -1,0 +1,78 @@
+/* PokerVision Simulator table. Our own simple art: CSS shapes and system fonts. */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1280px; height: 800px; overflow: hidden; background: #10161c; color: #f2f2f2;
+  font-family: -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif; user-select: none; cursor: default; }
+#app { position: relative; width: 1280px; height: 800px; }
+
+.header { position: absolute; left: 0; top: 0; width: 1280px; height: 30px; display: flex; gap: 22px; align-items: center;
+  padding: 0 16px; font-size: 13px; color: #9fb0bf; background: #0b1015; border-bottom: 1px solid #1d2731; }
+.header .brand { color: #e6edf3; font-weight: 600; }
+.header .street { margin-left: auto; color: #e6edf3; font-weight: 600; }
+
+.rail { position: absolute; left: 150px; top: 132px; width: 980px; height: 480px; border-radius: 240px;
+  background: linear-gradient(#3b2a1e, #22170f); box-shadow: 0 10px 40px rgba(0,0,0,.6); }
+.felt { position: absolute; inset: 20px; border-radius: 220px; background: radial-gradient(ellipse at center, #1f7a4c 0%, #145a37 70%, #0f4a2d 100%);
+  border: 2px solid #0c3a23; }
+
+.pot, .board, .total-pot, .seat, .label, .hand-name, .bet, .dealer, .hole { position: absolute; transform: translate(-50%, 0); }
+.pot { font-size: 22px; font-weight: 700; color: #ffffff; white-space: nowrap; text-shadow: 0 1px 2px rgba(0,0,0,.6); }
+.total-pot { font-size: 15px; color: #d6e8dc; white-space: nowrap; }
+.board { display: flex; gap: 8px; }
+
+.card { position: relative; border-radius: 7px; flex: none; }
+.card.sm { width: 50px; height: 70px; }
+.card.md { width: 66px; height: 92px; }
+.card.lg { width: 66px; height: 92px; }
+.card.slot { border: 2px dashed rgba(255,255,255,.18); }
+.card.face { background: #ffffff; border: 1px solid #b9b9b9; box-shadow: 0 2px 4px rgba(0,0,0,.4); }
+.card.face.red { color: #d0101e; }
+.card.face.black { color: #111111; }
+.card .rank { position: absolute; left: 5px; top: 2px; font-weight: 700; letter-spacing: -1px; }
+.card .suit-small { position: absolute; left: 6px; font-weight: 400; }
+.card .suit-big { position: absolute; right: 5px; bottom: 1px; }
+.card.sm .rank { font-size: 22px; } .card.sm .suit-small { top: 24px; font-size: 17px; } .card.sm .suit-big { font-size: 26px; }
+.card.md .rank, .card.lg .rank { font-size: 30px; } .card.md .suit-small, .card.lg .suit-small { top: 33px; font-size: 22px; }
+.card.md .suit-big, .card.lg .suit-big { font-size: 36px; }
+.card.back { background: #23408e; border: 3px solid #ffffff; box-shadow: 0 2px 4px rgba(0,0,0,.4); overflow: hidden; }
+.card.back .back-inner { position: absolute; inset: 3px; border-radius: 3px;
+  background: repeating-linear-gradient(45deg, #2f56b8 0 5px, #23408e 5px 10px); }
+
+.hole { display: flex; gap: 4px; }
+.hole.hero-cards { gap: 6px; }
+
+.seat { width: 176px; height: 62px; top: 0; margin-top: -31px; border-radius: 12px; background: #1b2530; border: 2px solid #33414f;
+  text-align: center; padding-top: 6px; box-shadow: 0 4px 10px rgba(0,0,0,.5); }
+.seat .name { font-size: 15px; color: #cfd8e1; }
+.seat .stack { font-size: 19px; font-weight: 700; color: #ffffff; margin-top: 1px; }
+.seat.hero { border-color: #4f7fb0; }
+.seat.acting { border-color: #f5c542; box-shadow: 0 0 0 3px rgba(245,197,66,.45), 0 4px 10px rgba(0,0,0,.5); }
+.seat.acting .timer { position: absolute; left: 10px; right: 10px; bottom: 4px; height: 4px; border-radius: 2px; background: #f5c542; }
+.seat.folded { opacity: .45; }
+.seat.winner { border-color: #5fd38d; box-shadow: 0 0 0 3px rgba(95,211,141,.45); }
+
+.label { min-width: 96px; padding: 3px 10px; border-radius: 6px; font-size: 15px; font-weight: 600; text-align: center;
+  background: #2b3947; color: #ffffff; white-space: nowrap; }
+.label.fold { background: #4a4f55; color: #d0d0d0; }
+.label.aggr { background: #b8452b; }
+.label.allin { background: #8e1f8a; }
+.label.win { background: #1f8f4e; }
+.hand-name { font-size: 14px; color: #ffe08a; white-space: nowrap; }
+
+.bet { display: flex; align-items: center; gap: 6px; transform: translate(-50%, -50%); }
+.chip { width: 22px; height: 22px; border-radius: 50%; background: #e33b3b; border: 4px dashed #ffffff; box-shadow: 0 1px 2px rgba(0,0,0,.5); }
+.bet-amount { font-size: 16px; font-weight: 700; color: #ffffff; text-shadow: 0 1px 2px rgba(0,0,0,.7); background: rgba(0,0,0,.35);
+  padding: 1px 6px; border-radius: 5px; }
+
+.dealer { width: 30px; height: 30px; margin-top: -15px; border-radius: 50%; background: #ffffff; color: #111111; font-weight: 800;
+  font-size: 16px; text-align: center; line-height: 30px; box-shadow: 0 2px 4px rgba(0,0,0,.5); }
+
+.waiting { position: absolute; inset: 0; background: rgba(5,8,12,.55); display: flex; align-items: center; justify-content: center; }
+.waiting-box { background: #1b2530; border: 1px solid #3c4b5a; border-radius: 12px; padding: 22px 28px; text-align: center; font-size: 16px; }
+.waiting-box button { margin-top: 14px; font-size: 18px; font-weight: 700; padding: 8px 34px; border-radius: 8px; border: none;
+  background: #f5c542; color: #1b1b1b; cursor: pointer; }
+
+/* Dataset options */
+.occluder { position: absolute; border-radius: 6px; background: #3a3f47; border: 1px solid #5b626c; box-shadow: 0 2px 6px rgba(0,0,0,.6);
+  display: flex; align-items: center; justify-content: center; color: #aeb6bf; font: italic 700 14px Georgia, serif; overflow: hidden; }
+.fade-in { animation-name: fade-in; animation-timing-function: linear; animation-fill-mode: both; }
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }

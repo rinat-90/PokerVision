@@ -30,3 +30,12 @@ videos/
 # macOS screen capture build artifacts
 packages/screen-capture-macos/bin/
 packages/screen-capture-macos/.build/
+
+# tesseract.js language data downloaded at runtime (cache, not source)
+*.traineddata
+
+# Frames of real tables stay local
+packages/video/fixtures/real/
+
+# A 2-second FFmpeg test pattern that the video tests read
+!packages/video/fixtures/test-video.mp4

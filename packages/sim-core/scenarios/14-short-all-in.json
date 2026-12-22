@@ -1,0 +1,91 @@
+{
+  "id": "14-short-all-in",
+  "title": "Short all-in raise does not reopen betting",
+  "covers": [
+    "all-in",
+    "rules: short all-in"
+  ],
+  "smallBlind": 50,
+  "bigBlind": 100,
+  "seats": {
+    "1": [
+      "Hero",
+      10000
+    ],
+    "2": [
+      "Marlow",
+      10000
+    ],
+    "3": [
+      "Juniper",
+      10000
+    ],
+    "4": [
+      "Okafor",
+      450
+    ],
+    "5": [
+      "Sasha",
+      10000
+    ],
+    "6": [
+      "Delgado",
+      10000
+    ]
+  },
+  "button": 6,
+  "hero": 1,
+  "hole": {
+    "1": "9d9s",
+    "3": "AhAd",
+    "4": "JsTs"
+  },
+  "board": "KcQc2h7d3s",
+  "actions": [
+    "s3 raise 300",
+    "s4 allin",
+    "s5 fold",
+    "s6 fold",
+    "s1 fold",
+    "s2 fold",
+    "s3 call"
+  ],
+  "expected": {
+    "endStreet": "river",
+    "showdown": true,
+    "board": "Kc Qc 2h 7d 3s",
+    "uncalled": [],
+    "pots": [
+      {
+        "amount": 1050,
+        "eligible": [
+          3,
+          4
+        ],
+        "winners": [
+          3
+        ]
+      }
+    ],
+    "payouts": {
+      "3": 1050
+    },
+    "finalStacks": {
+      "1": 9950,
+      "2": 9900,
+      "3": 10600,
+      "4": 0,
+      "5": 10000,
+      "6": 10000
+    },
+    "labels": [
+      "Raise to 300",
+      "All-in 450",
+      "Fold",
+      "Fold",
+      "Fold",
+      "Fold",
+      "Call 150"
+    ]
+  }
+}

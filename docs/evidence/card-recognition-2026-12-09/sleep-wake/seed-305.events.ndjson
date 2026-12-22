@@ -1,0 +1,8 @@
+{"wallClockMs":1796780439524,"event":"recordingStarted","framesWrittenSoFar":0}
+{"wallClockMs":1796780520224,"framesWrittenSoFar":973,"event":"screenLocked","ptsSec":80.719832124999996}
+{"wallClockMs":1796780520235,"framesWrittenSoFar":973,"event":"systemWillSleep","ptsSec":80.731394499999993}
+{"wallClockMs":1796780520470,"framesWrittenSoFar":973,"event":"displayAsleep","ptsSec":80.966430583000005}
+{"wallClockMs":1796780524079,"framesWrittenSoFar":973,"event":"systemDidWake","ptsSec":84.573048499999999}
+{"wallClockMs":1796780524114,"framesWrittenSoFar":973,"event":"screenUnlocked","ptsSec":84.608188499999997}
+{"wallClockMs":1796780524474,"framesWrittenSoFar":979,"event":"displayAwake","ptsSec":84.967925667000003}
+{"event":"recordingStopped","wallClockMs":1796780630975,"ptsSec":191.459661125,"framesWrittenSoFar":1785}

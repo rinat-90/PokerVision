@@ -3,8 +3,8 @@ import {
 } from "node:fs";
 
 import {
-  resolve
-} from "node:path";
+  fileURLToPath
+} from "node:url";
 
 import {
   describe,
@@ -290,9 +290,11 @@ describe("findDecisionPoints", () => {
 
   it("finds all decision points for MrBlue in Pluribus hand 100000", () => {
     const fixturePath =
-      resolve(
-        process.cwd(),
-        "packages/hand-history/fixtures/pluribus/pluribus_100.txt"
+      fileURLToPath(
+        new URL(
+          "../fixtures/pluribus/pluribus_100.txt",
+          import.meta.url
+        )
       );
 
     const text =

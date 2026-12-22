@@ -1,3 +1,10 @@
+/*
+ * STATUS: matching engine only. PokerVision ships no labelled rank/suit
+ * template library, so this cannot recognize real cards yet. Every
+ * "real video" result so far used templates cut from the same video
+ *. Do not present its output as a
+ * computer-vision result until a labelled template set exists.
+ */
 import type {
   VideoFrame
 } from "@poker-vision/video";

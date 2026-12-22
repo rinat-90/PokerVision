@@ -20,6 +20,7 @@ describe(
       () => {
         const review = {
           id: "hand-1",
+          heroPlayerId: "hero",
           gameFormat: "cash",
           blinds: {
             smallBlind: 25,

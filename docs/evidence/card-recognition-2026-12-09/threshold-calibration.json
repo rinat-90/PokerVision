@@ -1,0 +1,48 @@
+{
+  "createdAt": "2026-12-09T01:34:42.049Z",
+  "recordings": [
+    "seed-201",
+    "seed-202",
+    "seed-203"
+  ],
+  "instances": 9028,
+  "withCandidate": 941,
+  "rank": {
+    "t": {
+      "minScore": 0.89,
+      "minMargin": 0.1
+    },
+    "keptGood": 941,
+    "good": 941,
+    "bad": 0,
+    "weakestGood": {
+      "score": 0.943,
+      "margin": 0.153
+    },
+    "fromNegatives": {
+      "minScore": 0,
+      "minMargin": 0
+    }
+  },
+  "suit": {
+    "t": {
+      "minScore": 0.88,
+      "minMargin": 0.15
+    },
+    "keptGood": 941,
+    "good": 941,
+    "bad": 0,
+    "weakestGood": {
+      "score": 0.933,
+      "margin": 0.21
+    },
+    "fromNegatives": {
+      "minScore": 0,
+      "minMargin": 0
+    }
+  },
+  "safety": {
+    "aboveWrong": 0.02,
+    "belowWeakestCorrect": 0.05
+  }
+}

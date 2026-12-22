@@ -1,0 +1,522 @@
+{
+  "createdAt": "2026-12-09T02:51:49.129Z",
+  "split": "single recording (demo, not a benchmark: sample-size targets do not apply)",
+  "recordings": [
+    "recording-2026-12-08_19-48-35"
+  ],
+  "hands": 1,
+  "templates": {
+    "source": "~/Movies/PokerVision/datasets/cards-v1/templates (seed-101, seed-102, seed-103)",
+    "createdAt": "2026-12-09T01:31:38.070Z",
+    "thresholds": {
+      "rank": {
+        "minScore": 0.89,
+        "minMargin": 0.1
+      },
+      "suit": {
+        "minScore": 0.88,
+        "minMargin": 0.15
+      }
+    }
+  },
+  "note": "Simulator recordings only. Not evidence of accuracy on any real poker client.",
+  "instancesByCategory": {
+    "readable": 15,
+    "masked": 3,
+    "faceDown": 32,
+    "empty": 25,
+    "transition": 134
+  },
+  "partlyCoveredReadable": 2,
+  "framesRepresented": 8670,
+  "targets": {
+    "F1": {
+      "target": ">= 99.9% conditional accuracy, n >= 3000",
+      "k": 15,
+      "n": 15,
+      "rate": 1,
+      "wilson95": [
+        0.7961107336956521,
+        1
+      ],
+      "handBootstrap95": [
+        1,
+        1
+      ],
+      "sampleOk": false,
+      "met": false
+    },
+    "F2": {
+      "target": "<= 1% declined readable cards, n >= 3000",
+      "k": 0,
+      "n": 15,
+      "rate": 0,
+      "wilson95": [
+        0,
+        0.20388926630434784
+      ],
+      "handBootstrap95": [
+        0,
+        0
+      ],
+      "sampleOk": false,
+      "met": false
+    },
+    "F4": {
+      "target": "100% masked index regions unknown, n >= 500",
+      "k": 3,
+      "n": 3,
+      "rate": 1,
+      "wilson95": [
+        0.4384939195509822,
+        1
+      ],
+      "handBootstrap95": [
+        1,
+        1
+      ],
+      "sampleOk": false,
+      "met": false
+    },
+    "perCardSample": {
+      "target": ">= 25 readable instances per card",
+      "min": 1,
+      "cardsSeen": 9,
+      "met": false
+    }
+  },
+  "metrics": {
+    "cardIdentityAccuracy": {
+      "k": 15,
+      "n": 15,
+      "rate": 1,
+      "wilson95": [
+        0.7961107336956521,
+        1
+      ],
+      "handBootstrap95": [
+        1,
+        1
+      ]
+    },
+    "rankAccuracy": {
+      "k": 15,
+      "n": 15,
+      "rate": 1,
+      "wilson95": [
+        0.7961107336956521,
+        1
+      ],
+      "handBootstrap95": [
+        1,
+        1
+      ]
+    },
+    "suitAccuracy": {
+      "k": 15,
+      "n": 15,
+      "rate": 1,
+      "wilson95": [
+        0.7961107336956521,
+        1
+      ],
+      "handBootstrap95": [
+        1,
+        1
+      ]
+    },
+    "coverage": {
+      "k": 15,
+      "n": 15,
+      "rate": 1,
+      "wilson95": [
+        0.7961107336956521,
+        1
+      ],
+      "handBootstrap95": [
+        1,
+        1
+      ]
+    },
+    "unknownRateReadable": {
+      "k": 0,
+      "n": 15,
+      "rate": 0,
+      "wilson95": [
+        0,
+        0.20388926630434784
+      ],
+      "handBootstrap95": [
+        0,
+        0
+      ]
+    },
+    "falsePositiveRate": {
+      "k": 0,
+      "n": 194,
+      "rate": 0,
+      "wilson95": [
+        0,
+        0.019417554245416534
+      ],
+      "handBootstrap95": [
+        0,
+        0
+      ]
+    },
+    "falsePositivesByCategory": {
+      "masked": {
+        "k": 0,
+        "n": 3,
+        "rate": 0,
+        "wilson95": [
+          0,
+          0.5615060804490177
+        ],
+        "handBootstrap95": [
+          0,
+          0
+        ]
+      },
+      "faceDown": {
+        "k": 0,
+        "n": 32,
+        "rate": 0,
+        "wilson95": [
+          0,
+          0.1071827150573635
+        ],
+        "handBootstrap95": [
+          0,
+          0
+        ]
+      },
+      "empty": {
+        "k": 0,
+        "n": 25,
+        "rate": 0,
+        "wilson95": [
+          0,
+          0.13319649395317873
+        ],
+        "handBootstrap95": [
+          0,
+          0
+        ]
+      },
+      "transition": {
+        "k": 0,
+        "n": 134,
+        "rate": 0,
+        "wilson95": [
+          0,
+          0.0278696706944783
+        ],
+        "handBootstrap95": [
+          0,
+          0
+        ]
+      }
+    },
+    "candidateAccuracyBeforeRejection": {
+      "k": 15,
+      "n": 15,
+      "rate": 1,
+      "wilson95": [
+        0.7961107336956521,
+        1
+      ],
+      "handBootstrap95": [
+        1,
+        1
+      ]
+    }
+  },
+  "byCard": {
+    "Ad": {
+      "readable": 1,
+      "correct": 1,
+      "declined": 0,
+      "wrong": 0,
+      "accuracy": 1,
+      "coverage": 1
+    },
+    "8s": {
+      "readable": 3,
+      "correct": 3,
+      "declined": 0,
+      "wrong": 0,
+      "accuracy": 1,
+      "coverage": 1
+    },
+    "8d": {
+      "readable": 1,
+      "correct": 1,
+      "declined": 0,
+      "wrong": 0,
+      "accuracy": 1,
+      "coverage": 1
+    },
+    "8c": {
+      "readable": 4,
+      "correct": 4,
+      "declined": 0,
+      "wrong": 0,
+      "accuracy": 1,
+      "coverage": 1
+    },
+    "3s": {
+      "readable": 1,
+      "correct": 1,
+      "declined": 0,
+      "wrong": 0,
+      "accuracy": 1,
+      "coverage": 1
+    },
+    "Th": {
+      "readable": 2,
+      "correct": 2,
+      "declined": 0,
+      "wrong": 0,
+      "accuracy": 1,
+      "coverage": 1
+    },
+    "2c": {
+      "readable": 1,
+      "correct": 1,
+      "declined": 0,
+      "wrong": 0,
+      "accuracy": 1,
+      "coverage": 1
+    },
+    "Kh": {
+      "readable": 1,
+      "correct": 1,
+      "declined": 0,
+      "wrong": 0,
+      "accuracy": 1,
+      "coverage": 1
+    },
+    "Qh": {
+      "readable": 1,
+      "correct": 1,
+      "declined": 0,
+      "wrong": 0,
+      "accuracy": 1,
+      "coverage": 1
+    }
+  },
+  "byPosition": {
+    "hero": {
+      "readable": 4,
+      "correct": 4,
+      "declined": 0,
+      "wrong": 0,
+      "accuracy": 1,
+      "coverage": 1
+    },
+    "flop-1": {
+      "readable": 1,
+      "correct": 1,
+      "declined": 0,
+      "wrong": 0,
+      "accuracy": 1,
+      "coverage": 1
+    },
+    "flop-2": {
+      "readable": 4,
+      "correct": 4,
+      "declined": 0,
+      "wrong": 0,
+      "accuracy": 1,
+      "coverage": 1
+    },
+    "flop-3": {
+      "readable": 1,
+      "correct": 1,
+      "declined": 0,
+      "wrong": 0,
+      "accuracy": 1,
+      "coverage": 1
+    },
+    "turn": {
+      "readable": 2,
+      "correct": 2,
+      "declined": 0,
+      "wrong": 0,
+      "accuracy": 1,
+      "coverage": 1
+    },
+    "river": {
+      "readable": 1,
+      "correct": 1,
+      "declined": 0,
+      "wrong": 0,
+      "accuracy": 1,
+      "coverage": 1
+    },
+    "opponent-seat-5": {
+      "readable": 2,
+      "correct": 2,
+      "declined": 0,
+      "wrong": 0,
+      "accuracy": 1,
+      "coverage": 1
+    }
+  },
+  "byStreet": {
+    "preflop": {
+      "readable": 2,
+      "correct": 2,
+      "declined": 0,
+      "wrong": 0,
+      "accuracy": 1,
+      "coverage": 1
+    },
+    "flop": {
+      "readable": 4,
+      "correct": 4,
+      "declined": 0,
+      "wrong": 0,
+      "accuracy": 1,
+      "coverage": 1
+    },
+    "turn": {
+      "readable": 2,
+      "correct": 2,
+      "declined": 0,
+      "wrong": 0,
+      "accuracy": 1,
+      "coverage": 1
+    },
+    "river": {
+      "readable": 4,
+      "correct": 4,
+      "declined": 0,
+      "wrong": 0,
+      "accuracy": 1,
+      "coverage": 1
+    },
+    "showdown": {
+      "readable": 2,
+      "correct": 2,
+      "declined": 0,
+      "wrong": 0,
+      "accuracy": 1,
+      "coverage": 1
+    },
+    "complete": {
+      "readable": 1,
+      "correct": 1,
+      "declined": 0,
+      "wrong": 0,
+      "accuracy": 1,
+      "coverage": 1
+    }
+  },
+  "partlyCovered": {
+    "fully visible": {
+      "readable": 13,
+      "correct": 13,
+      "declined": 0,
+      "wrong": 0,
+      "accuracy": 1,
+      "coverage": 1
+    },
+    "lower part covered": {
+      "readable": 2,
+      "correct": 2,
+      "declined": 0,
+      "wrong": 0,
+      "accuracy": 1,
+      "coverage": 1
+    }
+  },
+  "confidenceCalibration": [
+    {
+      "confidence": "0-0.25",
+      "candidates": 0,
+      "candidateAccuracy": null,
+      "accepted": 0
+    },
+    {
+      "confidence": "0.25-0.5",
+      "candidates": 0,
+      "candidateAccuracy": null,
+      "accepted": 0
+    },
+    {
+      "confidence": "0.5-0.75",
+      "candidates": 15,
+      "candidateAccuracy": 1,
+      "accepted": 15
+    },
+    {
+      "confidence": "0.75-0.9",
+      "candidates": 0,
+      "candidateAccuracy": null,
+      "accepted": 0
+    },
+    {
+      "confidence": "0.9-1",
+      "candidates": 0,
+      "candidateAccuracy": null,
+      "accepted": 0
+    }
+  ],
+  "performance": {
+    "hardware": {
+      "chip": "Apple M5 Pro",
+      "macOS": "26.7.3",
+      "cores": 18,
+      "memoryGb": 48
+    },
+    "capture": {
+      "resolution": [
+        "2560x1664"
+      ],
+      "encoder": "H.264 AVAssetWriter, variable frame rate, max 30 fps"
+    },
+    "totalFrames": 641,
+    "totalVisualStates": 63,
+    "recordedSeconds": 47.574186042,
+    "processingSeconds": 2.961745541,
+    "framesPerSecond": 216.4264252706779,
+    "realTimeFactor": 16.06288770707058,
+    "recognitionMsPerVisualState": {
+      "meanOfMeans": 1.5610278412698624,
+      "worstP95": 2.349333999999999,
+      "max": 5.817542000000003
+    },
+    "cpuSecondsPerRecordedMinute": 4.993200299639085,
+    "peakRssMb": 166.03125,
+    "note": "CPU includes the node process only; ffmpeg decoding runs in a child process and is excluded from cpu figures but included in wall time.",
+    "perRecording": [
+      {
+        "wallMs": 2961.745541,
+        "decodeAndRecognizeMs": 2961.745541,
+        "framesPerSecond": 216.4264252706779,
+        "recognitionMsPerState": {
+          "mean": 1.5610278412698624,
+          "p50": 1.4923330000001442,
+          "p95": 2.349333999999999,
+          "max": 5.817542000000003
+        },
+        "cpuUserMs": 2305.054,
+        "cpuSystemMs": 1654.07,
+        "peakRssMb": 166.03125,
+        "recording": "recording-2026-12-08_19-48-35",
+        "frames": 641,
+        "states": 63,
+        "width": 2560,
+        "height": 1664,
+        "durationSec": 47.574186042
+      }
+    ]
+  },
+  "temporal": {
+    "events": 7,
+    "contradictions": []
+  },
+  "failureExamples": []
+}

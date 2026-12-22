@@ -1,0 +1,19 @@
+{
+  "width": 156,
+  "height": 208,
+  "rect": {
+    "x": 12,
+    "y": 12,
+    "w": 132,
+    "h": 184
+  },
+  "size": "large",
+  "kind": "hole",
+  "expected": {
+    "card": "2h",
+    "faceDown": false,
+    "empty": false
+  },
+  "source": "templates/seed-101 frame 170 seat-0-card-0",
+  "scale": 2
+}

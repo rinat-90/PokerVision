@@ -1,0 +1,30 @@
+{
+  "app": "PokerVision",
+  "startedAt": "2026-12-09T02:48:35.948Z",
+  "window": {
+    "title": "PokerVision Simulator",
+    "appName": "Electron",
+    "bundleId": "com.github.Electron"
+  },
+  "result": {
+    "framesWritten": 641,
+    "playable": true,
+    "eventsPath": "~/Movies/PokerVision/recording-2026-12-08_19-48-35.events.ndjson",
+    "bytes": 3645499,
+    "framesDropped": 0,
+    "height": 1664,
+    "width": 2560,
+    "gaps": [],
+    "durationSec": 47.574186042,
+    "timestampsPath": "~/Movies/PokerVision/recording-2026-12-08_19-48-35.frames.ndjson",
+    "videoPath": "~/Movies/PokerVision/recording-2026-12-08_19-48-35.mov"
+  },
+  "benchmark": {
+    "statsSamples": 42,
+    "meanCaptureFps": 14.447583146173058,
+    "meanHelperCpuPercent": 3.961863468834597,
+    "maxHelperCpuPercent": 10.761119907933232,
+    "maxFpsSetting": 30,
+    "encoder": "H.264 (AVAssetWriter), variable frame rate, keyframe every 2 s of frames"
+  }
+}

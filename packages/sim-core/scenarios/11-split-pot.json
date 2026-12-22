@@ -1,0 +1,103 @@
+{
+  "id": "11-split-pot",
+  "title": "Board plays: pot split",
+  "covers": [
+    "split pot",
+    "showdown"
+  ],
+  "smallBlind": 50,
+  "bigBlind": 100,
+  "seats": {
+    "1": [
+      "Hero",
+      10000
+    ],
+    "2": [
+      "Marlow",
+      10000
+    ],
+    "3": [
+      "Juniper",
+      10000
+    ],
+    "4": [
+      "Okafor",
+      10000
+    ],
+    "5": [
+      "Sasha",
+      10000
+    ],
+    "6": [
+      "Delgado",
+      10000
+    ]
+  },
+  "button": 6,
+  "hero": 1,
+  "hole": {
+    "1": "8h8c",
+    "3": "2c3c",
+    "6": "4d5d"
+  },
+  "board": "AsKsQdJcTh",
+  "actions": [
+    "s3 raise 300",
+    "s4 fold",
+    "s5 fold",
+    "s6 call",
+    "s1 fold",
+    "s2 fold",
+    "s3 check",
+    "s6 check",
+    "s3 check",
+    "s6 check",
+    "s3 check",
+    "s6 check"
+  ],
+  "expected": {
+    "endStreet": "river",
+    "showdown": true,
+    "board": "As Ks Qd Jc Th",
+    "uncalled": [],
+    "pots": [
+      {
+        "amount": 750,
+        "eligible": [
+          3,
+          6
+        ],
+        "winners": [
+          3,
+          6
+        ]
+      }
+    ],
+    "payouts": {
+      "3": 375,
+      "6": 375
+    },
+    "finalStacks": {
+      "1": 9950,
+      "2": 9900,
+      "3": 10075,
+      "4": 10000,
+      "5": 10000,
+      "6": 10075
+    },
+    "labels": [
+      "Raise to 300",
+      "Fold",
+      "Fold",
+      "Call 300",
+      "Fold",
+      "Fold",
+      "Check",
+      "Check",
+      "Check",
+      "Check",
+      "Check",
+      "Check"
+    ]
+  }
+}

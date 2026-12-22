@@ -35,10 +35,17 @@ describe(
 
         await source.start();
 
+        // Without this counter the test passed vacuously when the
+        // capture helper produced no frames (e.g. no Screen
+        // Recording permission): the loop body never ran.
+        let framesReceived = 0;
+
         try {
           for await (
             const frame of source
             ) {
+            framesReceived += 1;
+
             console.log(
               "SCREEN FRAME:",
               {
@@ -92,6 +99,10 @@ describe(
         } finally {
           await source.stop();
         }
+
+        expect(
+          framesReceived
+        ).toBeGreaterThan(0);
       },
       10_000
     );

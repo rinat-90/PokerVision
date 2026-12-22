@@ -489,14 +489,16 @@ Hero: raises 6 to 6
 Villain: calls 4
 
 *** FLOP *** [2c 7d Ks]
+Villain: checks
 Hero: bets 10
 Villain: calls 10
 
 *** TURN *** [2c 7d Ks] [3h]
-Hero: checks
 Villain: checks
+Hero: checks
 
 *** RIVER *** [2c 7d Ks 3h] [9s]
+Villain: checks
 Hero: bets 20
 Villain: folds
 `;
@@ -564,16 +566,14 @@ Hero: raises 6 to 6
 Villain: calls 4
 
 *** FLOP *** [2c 7d Ks]
-Hero: checks
 Villain: checks
+Hero: checks
 
 *** TURN *** [2c 7d Ks] [3h]
-Hero: checks
 Villain: bets 20
 Hero: calls 20
 
 *** RIVER *** [2c 7d Ks 3h] [9s]
-Hero: checks
 Villain: bets 20
 Hero: calls 20
 
@@ -626,7 +626,7 @@ Villain: shows [Qc Qs]
       );
 
     expect(analyzedDecisions)
-      .toHaveLength(5);
+      .toHaveLength(4);
 
     expect(
       analyzedDecisions.every(

@@ -1,0 +1,90 @@
+{
+  "id": "01-preflop-fold",
+  "title": "Everyone folds to the big blind",
+  "covers": [
+    "preflop fold",
+    "hand ending without showdown",
+    "uncalled bet returned"
+  ],
+  "smallBlind": 50,
+  "bigBlind": 100,
+  "seats": {
+    "1": [
+      "Hero",
+      10000
+    ],
+    "2": [
+      "Marlow",
+      10000
+    ],
+    "3": [
+      "Juniper",
+      10000
+    ],
+    "4": [
+      "Okafor",
+      10000
+    ],
+    "5": [
+      "Sasha",
+      10000
+    ],
+    "6": [
+      "Delgado",
+      10000
+    ]
+  },
+  "button": 6,
+  "hero": 1,
+  "hole": {
+    "1": "7h2c"
+  },
+  "board": "Kd8s3c5hJd",
+  "actions": [
+    "s3 fold",
+    "s4 fold",
+    "s5 fold",
+    "s6 fold",
+    "s1 fold"
+  ],
+  "expected": {
+    "endStreet": "preflop",
+    "showdown": false,
+    "board": "",
+    "uncalled": [
+      {
+        "seat": 2,
+        "amount": 50
+      }
+    ],
+    "pots": [
+      {
+        "amount": 100,
+        "eligible": [
+          2
+        ],
+        "winners": [
+          2
+        ]
+      }
+    ],
+    "payouts": {
+      "2": 100
+    },
+    "finalStacks": {
+      "1": 9950,
+      "2": 10050,
+      "3": 10000,
+      "4": 10000,
+      "5": 10000,
+      "6": 10000
+    },
+    "labels": [
+      "Fold",
+      "Fold",
+      "Fold",
+      "Fold",
+      "Fold"
+    ]
+  }
+}

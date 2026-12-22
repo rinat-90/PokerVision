@@ -1,4 +1,8 @@
 import {
+  debugOutputPath
+} from "../test-support/debug-output.js";
+
+import {
   describe,
   expect,
   it
@@ -143,11 +147,8 @@ describe(
           `;
 
           const outputPath =
-            fileURLToPath(
-              new URL(
-                `../../../video/fixtures/real/bet-amount-regions-${timestampSeconds}s.png`,
-                import.meta.url
-              )
+            debugOutputPath(
+              `bet-amount-regions-${timestampSeconds}s.png`
             );
 
           await sharp(

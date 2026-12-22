@@ -9,5 +9,9 @@
   "dependencies": {
     "@poker-vision/poker-engine": "workspace:*",
     "@poker-vision/hand-history": "workspace:*"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
   }
 }

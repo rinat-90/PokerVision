@@ -1,0 +1,21 @@
+{
+  "name": "@poker-vision/numeric-recognition",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Pot, stack and bet amount recognition from recorded video frames only (pixels and timestamps). Never reads simulator state or ground truth.",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "recognize": "tsx src/cli.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@poker-vision/card-recognition": "workspace:*"
+  },
+  "devDependencies": {
+    "tsx": "^4.0.0"
+  }
+}

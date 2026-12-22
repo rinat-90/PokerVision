@@ -1,0 +1,98 @@
+{
+  "id": "sim-table-v1",
+  "description": "PokerVision Simulator table, measured from recordings. Coordinates are in window content points (1280x800); the recording's pixel scale and title-bar offset are found by calibration.",
+  "content": {
+    "width": 1280,
+    "height": 800
+  },
+  "titleBarMaxPoints": 40,
+  "feltProbe": {
+    "x": 640,
+    "y": 470
+  },
+  "cardIndex": {
+    "x": 0.07,
+    "y": 0.035,
+    "w": 0.6,
+    "h": 0.585
+  },
+  "board": [
+    {
+      "x": 459,
+      "y": 328,
+      "w": 66,
+      "h": 92
+    },
+    {
+      "x": 533,
+      "y": 328,
+      "w": 66,
+      "h": 92
+    },
+    {
+      "x": 607,
+      "y": 328,
+      "w": 66,
+      "h": 92
+    },
+    {
+      "x": 681,
+      "y": 328,
+      "w": 66,
+      "h": 92
+    },
+    {
+      "x": 755,
+      "y": 328,
+      "w": 66,
+      "h": 92
+    }
+  ],
+  "seats": [
+    {
+      "x": 640,
+      "y": 688
+    },
+    {
+      "x": 205,
+      "y": 585
+    },
+    {
+      "x": 205,
+      "y": 205
+    },
+    {
+      "x": 640,
+      "y": 118
+    },
+    {
+      "x": 1075,
+      "y": 205
+    },
+    {
+      "x": 1075,
+      "y": 585
+    }
+  ],
+  "holeCards": {
+    "small": {
+      "w": 50,
+      "h": 70,
+      "gap": 4,
+      "top": -92
+    },
+    "large": {
+      "w": 66,
+      "h": 92,
+      "gap": 6,
+      "top": -112
+    }
+  },
+  "holeVisibleFraction": 0.7,
+  "largeProbe": {
+    "dx": -66,
+    "dy": -110,
+    "w": 10,
+    "h": 12
+  }
+}

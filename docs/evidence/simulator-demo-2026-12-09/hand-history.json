@@ -1,0 +1,236 @@
+[
+  {
+    "handId": "04-three-bet",
+    "seed": 1,
+    "game": "NLHE",
+    "smallBlind": 50,
+    "bigBlind": 100,
+    "button": 5,
+    "heroSeat": 0,
+    "seats": [
+      {
+        "seat": 0,
+        "name": "Hero",
+        "startStack": 10000,
+        "holeCards": "8d 3h"
+      },
+      {
+        "seat": 1,
+        "name": "Marlow",
+        "startStack": 10000,
+        "holeCards": "5h 3s"
+      },
+      {
+        "seat": 2,
+        "name": "Juniper",
+        "startStack": 10000,
+        "holeCards": "Kd Ks"
+      },
+      {
+        "seat": 3,
+        "name": "Okafor",
+        "startStack": 10000,
+        "holeCards": "7s Jd"
+      },
+      {
+        "seat": 4,
+        "name": "Sasha",
+        "startStack": 10000,
+        "holeCards": "Ah Jh"
+      },
+      {
+        "seat": 5,
+        "name": "Delgado",
+        "startStack": 10000,
+        "holeCards": "9d 8s"
+      }
+    ],
+    "actions": [
+      {
+        "street": "preflop",
+        "seat": 2,
+        "type": "raise",
+        "added": 300,
+        "to": 300,
+        "allIn": false,
+        "label": "Raise to 300",
+        "name": "Juniper"
+      },
+      {
+        "street": "preflop",
+        "seat": 3,
+        "type": "fold",
+        "added": 0,
+        "to": 0,
+        "allIn": false,
+        "label": "Fold",
+        "name": "Okafor"
+      },
+      {
+        "street": "preflop",
+        "seat": 4,
+        "type": "raise",
+        "added": 900,
+        "to": 900,
+        "allIn": false,
+        "label": "Raise to 900",
+        "name": "Sasha"
+      },
+      {
+        "street": "preflop",
+        "seat": 5,
+        "type": "fold",
+        "added": 0,
+        "to": 0,
+        "allIn": false,
+        "label": "Fold",
+        "name": "Delgado"
+      },
+      {
+        "street": "preflop",
+        "seat": 0,
+        "type": "fold",
+        "added": 0,
+        "to": 50,
+        "allIn": false,
+        "label": "Fold",
+        "name": "Hero"
+      },
+      {
+        "street": "preflop",
+        "seat": 1,
+        "type": "fold",
+        "added": 0,
+        "to": 100,
+        "allIn": false,
+        "label": "Fold",
+        "name": "Marlow"
+      },
+      {
+        "street": "preflop",
+        "seat": 2,
+        "type": "call",
+        "added": 600,
+        "to": 900,
+        "allIn": false,
+        "label": "Call 600",
+        "name": "Juniper"
+      },
+      {
+        "street": "flop",
+        "seat": 2,
+        "type": "check",
+        "added": 0,
+        "to": 0,
+        "allIn": false,
+        "label": "Check",
+        "name": "Juniper"
+      },
+      {
+        "street": "flop",
+        "seat": 4,
+        "type": "bet",
+        "added": 1000,
+        "to": 1000,
+        "allIn": false,
+        "label": "Bet 1,000",
+        "name": "Sasha"
+      },
+      {
+        "street": "flop",
+        "seat": 2,
+        "type": "call",
+        "added": 1000,
+        "to": 1000,
+        "allIn": false,
+        "label": "Call 1,000",
+        "name": "Juniper"
+      },
+      {
+        "street": "turn",
+        "seat": 2,
+        "type": "check",
+        "added": 0,
+        "to": 0,
+        "allIn": false,
+        "label": "Check",
+        "name": "Juniper"
+      },
+      {
+        "street": "turn",
+        "seat": 4,
+        "type": "check",
+        "added": 0,
+        "to": 0,
+        "allIn": false,
+        "label": "Check",
+        "name": "Sasha"
+      },
+      {
+        "street": "river",
+        "seat": 2,
+        "type": "check",
+        "added": 0,
+        "to": 0,
+        "allIn": false,
+        "label": "Check",
+        "name": "Juniper"
+      },
+      {
+        "street": "river",
+        "seat": 4,
+        "type": "check",
+        "added": 0,
+        "to": 0,
+        "allIn": false,
+        "label": "Check",
+        "name": "Sasha"
+      }
+    ],
+    "board": "Ac Td 6h 6c 2s",
+    "result": {
+      "endStreet": "river",
+      "showdown": true,
+      "board": "Ac Td 6h 6c 2s",
+      "uncalled": [],
+      "pots": [
+        {
+          "amount": 3950,
+          "eligible": [
+            2,
+            4
+          ],
+          "winners": [
+            4
+          ],
+          "shares": {
+            "4": 3950
+          }
+        }
+      ],
+      "payouts": {
+        "4": 3950
+      },
+      "startStacks": {
+        "0": 10000,
+        "1": 10000,
+        "2": 10000,
+        "3": 10000,
+        "4": 10000,
+        "5": 10000
+      },
+      "finalStacks": {
+        "0": 9950,
+        "1": 9900,
+        "2": 8100,
+        "3": 10000,
+        "4": 12050,
+        "5": 10000
+      },
+      "shownHands": {
+        "2": "Two Pair",
+        "4": "Two Pair"
+      }
+    }
+  }
+]

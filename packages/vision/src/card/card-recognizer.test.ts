@@ -122,7 +122,7 @@ describe(
             ],
             {
               minimumConfidence:
-                0.7
+                0.6
             }
           );
 
@@ -159,9 +159,10 @@ describe(
         ).toEqual({
           rank: "5",
           suit: "clubs",
-          rankConfidence: 0.75,
+          // Foreground IoU: 2 shared / 3 union.
+          rankConfidence: 2 / 3,
           suitConfidence: 1,
-          confidence: 0.75
+          confidence: 2 / 3
         });
       }
     );

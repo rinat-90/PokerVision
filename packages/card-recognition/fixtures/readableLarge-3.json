@@ -1,0 +1,19 @@
+{
+  "width": 156,
+  "height": 208,
+  "rect": {
+    "x": 12,
+    "y": 12,
+    "w": 132,
+    "h": 184
+  },
+  "size": "large",
+  "kind": "board",
+  "expected": {
+    "card": "7s",
+    "faceDown": false,
+    "empty": false
+  },
+  "source": "templates/seed-101 frame 306 board-0",
+  "scale": 2
+}

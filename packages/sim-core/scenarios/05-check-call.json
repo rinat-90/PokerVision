@@ -1,0 +1,106 @@
+{
+  "id": "05-check-call",
+  "title": "Check and call on two streets",
+  "covers": [
+    "check and call",
+    "multiple streets",
+    "showdown"
+  ],
+  "smallBlind": 50,
+  "bigBlind": 100,
+  "seats": {
+    "1": [
+      "Hero",
+      10000
+    ],
+    "2": [
+      "Marlow",
+      10000
+    ],
+    "3": [
+      "Juniper",
+      10000
+    ],
+    "4": [
+      "Okafor",
+      10000
+    ],
+    "5": [
+      "Sasha",
+      10000
+    ],
+    "6": [
+      "Delgado",
+      10000
+    ]
+  },
+  "button": 6,
+  "hero": 1,
+  "hole": {
+    "1": "5d4d",
+    "2": "9c7c",
+    "3": "QdJd"
+  },
+  "board": "9s8h2dKc3h",
+  "actions": [
+    "s3 call",
+    "s4 fold",
+    "s5 fold",
+    "s6 fold",
+    "s1 fold",
+    "s2 check",
+    "s2 check",
+    "s3 bet 150",
+    "s2 call",
+    "s2 check",
+    "s3 bet 400",
+    "s2 call",
+    "s2 check",
+    "s3 check"
+  ],
+  "expected": {
+    "endStreet": "river",
+    "showdown": true,
+    "board": "9s 8h 2d Kc 3h",
+    "uncalled": [],
+    "pots": [
+      {
+        "amount": 1350,
+        "eligible": [
+          2,
+          3
+        ],
+        "winners": [
+          2
+        ]
+      }
+    ],
+    "payouts": {
+      "2": 1350
+    },
+    "finalStacks": {
+      "1": 9950,
+      "2": 10700,
+      "3": 9350,
+      "4": 10000,
+      "5": 10000,
+      "6": 10000
+    },
+    "labels": [
+      "Call 100",
+      "Fold",
+      "Fold",
+      "Fold",
+      "Fold",
+      "Check",
+      "Check",
+      "Bet 150",
+      "Call 150",
+      "Check",
+      "Bet 400",
+      "Call 400",
+      "Check",
+      "Check"
+    ]
+  }
+}

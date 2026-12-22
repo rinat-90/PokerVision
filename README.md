@@ -1,368 +1,63 @@
 # PokerVision
 
-PokerVision is a poker analysis platform that reconstructs poker hands from hand histories, recorded video, and live screen capture, then feeds them into a deterministic poker engine for replay and decision analysis.
+Can a desktop app watch a recorded poker table and turn pixels into data a program can check?
 
-The long-term goal is a complete workflow from raw poker gameplay to structured hands, decision analysis, and AI-assisted review.
+PokerVision records a window on macOS, reads the cards from the recording, and scores itself against a simulator that knows the right answers.
 
-```text
-Hand History / Video / Live Screen
-              ↓
-      Parsing / Vision
-              ↓
-          HandHistory
-              ↓
-            Replay
-              ↓
-        Poker Engine
-              ↓
-       Decision Points
-              ↓
-      Decision Analysis
-              ↓
-       Reports / Review
-```
+**Status:** experimental. It is a post-session research tool. It gives no advice during play, automates nothing, and is not endorsed by any poker platform.
 
-## Packages
+## Results
 
-### `@poker-vision/poker-engine`
+Card recognition, measured on 20 recordings of the included simulator that were never used to build templates or set thresholds:
 
-Core deterministic poker logic and calculations.
+| Measure | Result |
+|---|---|
+| Answered cards that were correct | 4,673 of 4,673 |
+| Readable cards left as "unknown" | 5 of 4,678 |
+| Covered cards answered instead of "unknown" | 1 of 1,127 (the target was 0) |
+| Speed | 215 frames per second on an Apple M5 Pro |
 
-* Cards and decks
-* Hand evaluation
-* Game state
-* Betting rules
-* Pots and showdown
-* Ranges and equity
-* Pot odds
-* EV calculations
-* Decision analysis
-* Opponent modeling foundation
+These are simulator results. **Real poker footage is harder and has not been measured.** The method, the missed target and a scoring change made after the first run are described in [docs/MILESTONES.md](docs/MILESTONES.md).
 
-### `@poker-vision/hand-history`
-
-Canonical hand model, replay layer, and analysis bridge.
-
-* Hand-history model
-* Validation
-* Forced bets
-* Action normalization
-* Replay
-* Betting-state reconstruction
-* Heads-up and multi-player action order
-* Decision points
-* Decision context
-* Analysis reports
-
-### `@poker-vision/hand-parser`
-
-Source-specific hand-history parsing.
-
-* PokerStars parsing
-* Players and positions
-* Hole cards
-* Actions
-* Streets
-* Showdown
-* Multi-hand files
-* Pluribus fixtures
-
-### `@poker-vision/vision`
-
-Video and live-screen poker reconstruction.
-
-* MP4 / MOV video input
-* Video metadata and frame extraction
-* macOS live screen capture
-* Poker table detection
-* Seat detection
-* Hole-card presence detection
-* Community-card detection
-* Card rank and suit recognition
-* Poker street detection
-* Player action regions
-* Bet-chip detection
-* Bet-amount OCR
-* Explicit action-label recognition
-* Temporal action tracking
-* Hand lifecycle detection
-* `VideoHand` reconstruction
-* Live hand tracking
-* `VideoHand → HandHistory` adapter
-* Decision-point integration
-
-## Architecture
+## How it works
 
 ```text
-                 ┌─────────────────────┐
-                 │    Hand Sources     │
-                 │ TXT / Video / Live  │
-                 └──────────┬──────────┘
-                            │
-                ┌───────────┴───────────┐
-                ↓                       ↓
-       ┌─────────────────┐     ┌─────────────────┐
-       │   hand-parser   │     │     vision      │
-       └────────┬────────┘     └────────┬────────┘
-                │                       │
-                └───────────┬───────────┘
-                            ↓
-                   ┌─────────────────┐
-                   │   HandHistory   │
-                   └────────┬────────┘
-                            ↓
-                   ┌─────────────────┐
-                   │      Replay     │
-                   └────────┬────────┘
-                            ↓
-                   ┌─────────────────┐
-                   │  poker-engine   │
-                   └────────┬────────┘
-                            ↓
-                   ┌─────────────────┐
-                   │ Decision Points │
-                   └────────┬────────┘
-                            ↓
-                   ┌─────────────────┐
-                   │    Analysis     │
-                   └─────────────────┘
+window or video file → frames → card regions → template matching → cards over time
+                                                      ↑
+simulator with known answers ──────────── independent scoring
 ```
 
-Both parsed hand histories and reconstructed video hands converge on the same canonical `HandHistory` model.
+- **It refuses to guess.** A weak match, or two close ones, gives "unknown".
+- **It cannot cheat.** Recognition receives pixels and timestamps only. A script run before the tests checks that no recognition code can read the simulator's answers.
+- **It can be traced.** Cards are read by matching templates, with no machine learning framework, so every answer has a score behind it.
 
-### Video Pipeline
+## What is inside
 
-```text
-Video / Live Screen
-        ↓
-   Frame Source
-        ↓
-  Table Detection
-        ↓
- Seat / Board Detection
-        ↓
- Card / Action Detection
-        ↓
- Temporal Tracking
-        ↓
-    VideoHand
-        ↓
-VideoHand → HandHistory
-        ↓
-      Replay
-        ↓
- Decision Points
-        ↓
- Decision Analysis
-```
+| Part | Purpose |
+|---|---|
+| `apps/desktop` | Electron app that records a window and reviews recordings |
+| `apps/simulator` | A poker table that records what it really showed |
+| `packages/card-recognition` | Reads cards from recorded frames |
+| `packages/numeric-recognition` | Reads pots, stacks and bets. In progress |
+| `packages/sim-evaluation` | Scores recognition against the simulator |
+| `packages/poker-engine` | Hand evaluation, pots, equity |
+| `packages/hand-history`, `packages/hand-parser` | Hand model, replay and parsing |
 
-## Video Reconstruction
+## Run it
 
-PokerVision can reconstruct hand state from both recorded video and live screen capture.
-
-### Table State
-
-The vision pipeline tracks:
-
-* Active seats
-* Hole-card presence
-* Community-card count
-* Flop / turn / river transitions
-* Hand start and hand end
-* Stable temporal state changes
-
-### Player Actions
-
-The action pipeline combines:
-
-* Explicit UI action labels
-* Bet-chip detection
-* Bet-amount OCR
-* Temporal contribution tracking
-* Poker-state context
-
-Supported reconstructed action types:
-
-```text
-check
-fold
-call
-bet
-raise
-```
-
-Poker semantics are intentionally conservative. Visual signals such as chip appearance or card disappearance are not treated as poker actions by themselves.
-
-### Live Capture
-
-macOS live capture is supported through a native Swift screen-capture helper.
-
-```text
-ScreenCaptureKit
-      ↓
-ScreenFrameSource
-      ↓
-LiveVisionSession
-      ↓
-Live Table / Board / Action Processors
-      ↓
-LiveHandTracker
-      ↓
-VideoHand
-```
-
-## VideoHand Integration
-
-Vision reconstructs a source-independent intermediate model:
-
-```text
-VideoHand
-   ↓
-videoHandToHandHistory()
-   ↓
-HandHistory
-```
-
-Player identity and poker metadata such as positions, starting stacks, blinds, and hole cards are supplied explicitly rather than inferred when they are not known.
-
-The adapter currently handles:
-
-* Seat → player mapping
-* Player metadata
-* Blinds and forced bets
-* Streets and boards
-* Player actions
-* Total bet amounts
-* Partial / unknown action amounts
-* Hand timestamps
-
-The resulting hand can be validated and replayed using the same infrastructure as parsed hand histories.
-
-## Decision Analysis Integration
-
-The current analysis pipeline is:
-
-```text
-VideoHand
-   ↓
-videoHandToHandHistory()
-   ↓
-HandHistory
-   ↓
-findDecisionPoints()
-   ↓
-DecisionPoint[]
-```
-
-This allows reconstructed video hands to enter the existing Phase 3 analysis system without duplicating poker-engine logic.
-
-The next integration step connects these decision points to decision context and the existing analysis/report pipeline.
-
-## Repository Structure
-
-```text
-PokerVision/
-├── apps/
-│   ├── desktop/
-│   └── api/
-├── packages/
-│   ├── poker-engine/
-│   ├── hand-history/
-│   ├── hand-parser/
-│   ├── vision/
-│   ├── screen-capture-macos/
-│   └── ...
-├── package.json
-├── pnpm-workspace.yaml
-├── turbo.json
-└── tsconfig.json
-```
-
-## Development
-
-Install dependencies:
+You need macOS 14 or later, Xcode command-line tools, Node.js 22, pnpm 10 and FFmpeg.
 
 ```bash
 pnpm install
-```
-
-Run tests:
-
-```bash
+pnpm desktop:dev                      # the desktop app
+pnpm sim --scenario 04-three-bet      # one simulated hand
 pnpm test
 ```
 
-Run the full build:
+macOS asks for Screen Recording permission the first time you record.
 
-```bash
-pnpm build
-```
+## Known limits
 
-Run tests for a specific package:
-
-```bash
-pnpm --filter @poker-vision/poker-engine test
-pnpm --filter @poker-vision/hand-history test
-pnpm --filter @poker-vision/hand-parser test
-pnpm --filter @poker-vision/vision test
-```
-
-Type-check individual packages:
-
-```bash
-pnpm --filter @poker-vision/hand-history exec tsc --noEmit
-pnpm --filter @poker-vision/vision exec tsc --noEmit
-```
-
-Build the macOS screen-capture helper:
-
-```bash
-packages/screen-capture-macos/build.sh
-```
-
-## Current Status
-
-```text
-Phase 1 — Poker Engine                         ✅
-Phase 2 — Hand History + Replay                ✅
-Phase 3 — Decision Analysis                    ✅
-Phase 4 — Video / Live Screen Reconstruction   ✅
-Phase 5 — Analysis Integration                 🟡
-
-  5.1 VideoHand → HandHistory                  ✅
-  5.2 HandHistory → Decision Points            ✅
-  5.3 Decision Analysis Pipeline               ⬜
-
-Future — Desktop Review UI                     ⬜
-Future — Database / Persistence                ⬜
-Future — AI-Assisted Review                    ⬜
-Future — Production Hardening                  ⬜
-```
-
-## Current Limitations
-
-The vision pipeline is intentionally conservative.
-
-* Arbitrary live card rank/suit recognition is still limited.
-* OCR is optimized for known poker UI regions rather than general-purpose text recognition.
-* Visual card disappearance is not automatically interpreted as a fold.
-* Chip appearance alone is not interpreted as a bet, call, or raise.
-* Missing bet amounts are not fabricated.
-* Player identity, positions, and starting stacks are not inferred when they are unavailable.
-* Ante forced-bet reconstruction still requires additional game-format semantics.
-
-These constraints keep the reconstructed hand deterministic and avoid inventing poker actions from ambiguous visual signals.
-
-## Design Principles
-
-* **Deterministic** — poker calculations should be reproducible.
-* **Conservative reconstruction** — ambiguous visual signals should not create invented poker actions.
-* **Source-independent models** — parsed and vision-derived hands converge on `HandHistory`.
-* **Separation of concerns** — parsing, vision, poker logic, analysis, UI, and AI remain separate.
-* **Testable** — core poker and reconstruction logic should be covered by automated tests.
-* **Composable** — packages should remain independently usable.
-* **AI as an assistant** — deterministic poker calculations remain the source of truth.
-
-## Roadmap
-
-See [`ROADMAP.md`](./ROADMAP.md) for the detailed project plan and implementation checklist.
+- The earlier video pipeline in `packages/vision` has not reconstructed a complete hand from real footage. Its dataset tests still fail, and the 7 failures are noted in [docs/MILESTONES.md](docs/MILESTONES.md).
+- Hand validation still accepts some illegal betting sequences.
+- Strategy analysis has not been checked against a solver.

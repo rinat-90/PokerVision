@@ -1,0 +1,78 @@
+{
+  "runId": "run-2026-12-09-00-55-44-scenario-04-three-bet",
+  "simulatorVersion": "0.1.0",
+  "layout": {
+    "id": "table-v1",
+    "width": 1280,
+    "height": 800
+  },
+  "windowTitle": "PokerVision Simulator",
+  "options": {
+    "seed": 1,
+    "hands": 1,
+    "scenario": "04-three-bet",
+    "delayMs": 1500,
+    "smallBlind": 50,
+    "bigBlind": 100,
+    "stacks": 10000,
+    "hero": 0,
+    "button": 3,
+    "autostartMs": 8000,
+    "exitWhenDone": false
+  },
+  "scenario": {
+    "id": "04-three-bet",
+    "title": "Three-bet pot to showdown",
+    "expected": {
+      "endStreet": "river",
+      "showdown": true,
+      "board": "Ac Td 6h 6c 2s",
+      "uncalled": [],
+      "pots": [
+        {
+          "amount": 3950,
+          "eligible": [
+            3,
+            5
+          ],
+          "winners": [
+            5
+          ]
+        }
+      ],
+      "payouts": {
+        "5": 3950
+      },
+      "finalStacks": {
+        "1": 9950,
+        "2": 9900,
+        "3": 8100,
+        "4": 10000,
+        "5": 12050,
+        "6": 10000
+      },
+      "labels": [
+        "Raise to 300",
+        "Fold",
+        "Raise to 900",
+        "Fold",
+        "Fold",
+        "Fold",
+        "Call 600",
+        "Check",
+        "Bet 1,000",
+        "Call 1,000",
+        "Check",
+        "Check",
+        "Check",
+        "Check"
+      ]
+    }
+  },
+  "hands": [
+    "04-three-bet"
+  ],
+  "states": 24,
+  "createdAt": "2026-12-09T00:55:44.264Z",
+  "note": "Evaluation-only files. Recognition code must never read this folder."
+}

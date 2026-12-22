@@ -1,0 +1,118 @@
+{
+  "id": "02-limped-pot",
+  "title": "Limped four-way pot checked down to showdown",
+  "covers": [
+    "limped pot",
+    "multiway pot",
+    "showdown",
+    "multiple streets"
+  ],
+  "smallBlind": 50,
+  "bigBlind": 100,
+  "seats": {
+    "1": [
+      "Hero",
+      10000
+    ],
+    "2": [
+      "Marlow",
+      10000
+    ],
+    "3": [
+      "Juniper",
+      10000
+    ],
+    "4": [
+      "Okafor",
+      10000
+    ],
+    "5": [
+      "Sasha",
+      10000
+    ],
+    "6": [
+      "Delgado",
+      10000
+    ]
+  },
+  "button": 6,
+  "hero": 1,
+  "hole": {
+    "1": "7h7c",
+    "2": "Qc9c",
+    "3": "Ah4d",
+    "6": "Ts9s"
+  },
+  "board": "Kd8s3c5hJd",
+  "actions": [
+    "s3 call",
+    "s4 fold",
+    "s5 fold",
+    "s6 call",
+    "s1 call",
+    "s2 check",
+    "s1 check",
+    "s2 check",
+    "s3 check",
+    "s6 check",
+    "s1 check",
+    "s2 check",
+    "s3 check",
+    "s6 check",
+    "s1 check",
+    "s2 check",
+    "s3 check",
+    "s6 check"
+  ],
+  "expected": {
+    "endStreet": "river",
+    "showdown": true,
+    "board": "Kd 8s 3c 5h Jd",
+    "uncalled": [],
+    "pots": [
+      {
+        "amount": 400,
+        "eligible": [
+          1,
+          2,
+          3,
+          6
+        ],
+        "winners": [
+          1
+        ]
+      }
+    ],
+    "payouts": {
+      "1": 400
+    },
+    "finalStacks": {
+      "1": 10300,
+      "2": 9900,
+      "3": 9900,
+      "4": 10000,
+      "5": 10000,
+      "6": 9900
+    },
+    "labels": [
+      "Call 100",
+      "Fold",
+      "Fold",
+      "Call 100",
+      "Call 50",
+      "Check",
+      "Check",
+      "Check",
+      "Check",
+      "Check",
+      "Check",
+      "Check",
+      "Check",
+      "Check",
+      "Check",
+      "Check",
+      "Check",
+      "Check"
+    ]
+  }
+}

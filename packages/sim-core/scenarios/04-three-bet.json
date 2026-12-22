@@ -1,0 +1,106 @@
+{
+  "id": "04-three-bet",
+  "title": "Three-bet pot to showdown",
+  "covers": [
+    "three-bet pot",
+    "multiple streets",
+    "showdown"
+  ],
+  "smallBlind": 50,
+  "bigBlind": 100,
+  "seats": {
+    "1": [
+      "Hero",
+      10000
+    ],
+    "2": [
+      "Marlow",
+      10000
+    ],
+    "3": [
+      "Juniper",
+      10000
+    ],
+    "4": [
+      "Okafor",
+      10000
+    ],
+    "5": [
+      "Sasha",
+      10000
+    ],
+    "6": [
+      "Delgado",
+      10000
+    ]
+  },
+  "button": 6,
+  "hero": 1,
+  "hole": {
+    "1": "8d3h",
+    "3": "KdKs",
+    "5": "AhJh"
+  },
+  "board": "AcTd6h6c2s",
+  "actions": [
+    "s3 raise 300",
+    "s4 fold",
+    "s5 raise 900",
+    "s6 fold",
+    "s1 fold",
+    "s2 fold",
+    "s3 call",
+    "s3 check",
+    "s5 bet 1000",
+    "s3 call",
+    "s3 check",
+    "s5 check",
+    "s3 check",
+    "s5 check"
+  ],
+  "expected": {
+    "endStreet": "river",
+    "showdown": true,
+    "board": "Ac Td 6h 6c 2s",
+    "uncalled": [],
+    "pots": [
+      {
+        "amount": 3950,
+        "eligible": [
+          3,
+          5
+        ],
+        "winners": [
+          5
+        ]
+      }
+    ],
+    "payouts": {
+      "5": 3950
+    },
+    "finalStacks": {
+      "1": 9950,
+      "2": 9900,
+      "3": 8100,
+      "4": 10000,
+      "5": 12050,
+      "6": 10000
+    },
+    "labels": [
+      "Raise to 300",
+      "Fold",
+      "Raise to 900",
+      "Fold",
+      "Fold",
+      "Fold",
+      "Call 600",
+      "Check",
+      "Bet 1,000",
+      "Call 1,000",
+      "Check",
+      "Check",
+      "Check",
+      "Check"
+    ]
+  }
+}

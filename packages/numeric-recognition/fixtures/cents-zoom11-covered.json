@@ -1,0 +1,16 @@
+{
+  "width": 2816,
+  "height": 1824,
+  "source": "templates/seed-506 frame 485",
+  "money": "cents",
+  "expected": {
+    "pot-main": "$52.20",
+    "pot-total": "$52.20",
+    "seat-0-stack": "$49.22",
+    "seat-1-stack": "$279.02",
+    "seat-2-stack": "unknown",
+    "seat-3-stack": "$1,461.38",
+    "seat-4-stack": "$68.46",
+    "seat-5-stack": "$1,942.64"
+  }
+}

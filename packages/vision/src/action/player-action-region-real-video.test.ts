@@ -1,4 +1,8 @@
 import {
+  debugOutputPath
+} from "../test-support/debug-output.js";
+
+import {
   describe,
   expect,
   it
@@ -127,12 +131,9 @@ describe(
         `;
 
         const outputPath =
-          fileURLToPath(
-            new URL(
-              "../../../video/fixtures/real/player-action-regions-debug.png",
-              import.meta.url
-            )
-          );
+          debugOutputPath(
+              "player-action-regions-debug.png"
+            );
 
         await sharp(
           frame.data

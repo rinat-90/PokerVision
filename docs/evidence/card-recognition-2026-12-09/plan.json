@@ -1,0 +1,231 @@
+{
+  "common": {
+    "hands": 15,
+    "delay": 500,
+    "fade": 250
+  },
+  "plan": [
+    {
+      "split": "templates",
+      "seed": 101,
+      "hero": 1,
+      "occlusions": 0.1,
+      "stacks": "10000"
+    },
+    {
+      "split": "templates",
+      "seed": 102,
+      "hero": 3,
+      "occlusions": 0.1,
+      "stacks": "10000"
+    },
+    {
+      "split": "templates",
+      "seed": 103,
+      "hero": 5,
+      "occlusions": 0.1,
+      "stacks": "10000"
+    },
+    {
+      "split": "calibration",
+      "seed": 201,
+      "hero": 2,
+      "occlusions": 0.35,
+      "stacks": "10000"
+    },
+    {
+      "split": "calibration",
+      "seed": 202,
+      "hero": 4,
+      "occlusions": 0.35,
+      "stacks": "10000"
+    },
+    {
+      "split": "calibration",
+      "seed": 203,
+      "hero": 6,
+      "occlusions": 0.35,
+      "stacks": "10000"
+    },
+    {
+      "split": "heldout",
+      "seed": 301,
+      "hero": 1,
+      "occlusions": 0.35,
+      "stacks": "6000,9000,12000,4000,15000,8000",
+      "hands": 20,
+      "delay": 400
+    },
+    {
+      "split": "heldout",
+      "seed": 302,
+      "hero": 2,
+      "occlusions": 0.35,
+      "stacks": "10000",
+      "hands": 20,
+      "delay": 400
+    },
+    {
+      "split": "heldout",
+      "seed": 303,
+      "hero": 3,
+      "occlusions": 0.35,
+      "stacks": "6000,9000,12000,4000,15000,8000",
+      "hands": 20,
+      "delay": 400
+    },
+    {
+      "split": "heldout",
+      "seed": 304,
+      "hero": 4,
+      "occlusions": 0.35,
+      "stacks": "10000",
+      "hands": 20,
+      "delay": 400
+    },
+    {
+      "split": "heldout",
+      "seed": 305,
+      "hero": 5,
+      "occlusions": 0.35,
+      "stacks": "6000,9000,12000,4000,15000,8000",
+      "hands": 20,
+      "delay": 400
+    },
+    {
+      "split": "heldout",
+      "seed": 306,
+      "hero": 6,
+      "occlusions": 0.35,
+      "stacks": "10000",
+      "hands": 20,
+      "delay": 400
+    },
+    {
+      "split": "heldout",
+      "seed": 307,
+      "hero": 1,
+      "occlusions": 0.35,
+      "stacks": "6000,9000,12000,4000,15000,8000",
+      "hands": 20,
+      "delay": 400
+    },
+    {
+      "split": "heldout",
+      "seed": 308,
+      "hero": 2,
+      "occlusions": 0.35,
+      "stacks": "10000",
+      "hands": 20,
+      "delay": 400
+    },
+    {
+      "split": "heldout",
+      "seed": 309,
+      "hero": 3,
+      "occlusions": 0.35,
+      "stacks": "6000,9000,12000,4000,15000,8000",
+      "hands": 20,
+      "delay": 400
+    },
+    {
+      "split": "heldout",
+      "seed": 310,
+      "hero": 4,
+      "occlusions": 0.35,
+      "stacks": "10000",
+      "hands": 20,
+      "delay": 400
+    },
+    {
+      "split": "heldout",
+      "seed": 311,
+      "hero": 5,
+      "occlusions": 0.35,
+      "stacks": "6000,9000,12000,4000,15000,8000",
+      "hands": 20,
+      "delay": 400
+    },
+    {
+      "split": "heldout",
+      "seed": 312,
+      "hero": 6,
+      "occlusions": 0.35,
+      "stacks": "10000",
+      "hands": 20,
+      "delay": 400
+    },
+    {
+      "split": "heldout",
+      "seed": 313,
+      "hero": 1,
+      "occlusions": 0.35,
+      "stacks": "6000,9000,12000,4000,15000,8000",
+      "hands": 20,
+      "delay": 400
+    },
+    {
+      "split": "heldout",
+      "seed": 314,
+      "hero": 2,
+      "occlusions": 0.35,
+      "stacks": "10000",
+      "hands": 20,
+      "delay": 400
+    },
+    {
+      "split": "heldout",
+      "seed": 315,
+      "hero": 3,
+      "occlusions": 0.35,
+      "stacks": "6000,9000,12000,4000,15000,8000",
+      "hands": 20,
+      "delay": 400
+    },
+    {
+      "split": "heldout",
+      "seed": 316,
+      "hero": 4,
+      "occlusions": 0.35,
+      "stacks": "10000",
+      "hands": 20,
+      "delay": 400
+    },
+    {
+      "split": "heldout",
+      "seed": 317,
+      "hero": 5,
+      "occlusions": 0.35,
+      "stacks": "6000,9000,12000,4000,15000,8000",
+      "hands": 20,
+      "delay": 400
+    },
+    {
+      "split": "heldout",
+      "seed": 318,
+      "hero": 6,
+      "occlusions": 0.35,
+      "stacks": "10000",
+      "hands": 20,
+      "delay": 400
+    },
+    {
+      "split": "heldout",
+      "seed": 319,
+      "hero": 1,
+      "occlusions": 0.35,
+      "stacks": "6000,9000,12000,4000,15000,8000",
+      "hands": 20,
+      "delay": 400
+    },
+    {
+      "split": "heldout",
+      "seed": 320,
+      "hero": 2,
+      "occlusions": 0.35,
+      "stacks": "10000",
+      "hands": 20,
+      "delay": 400
+    }
+  ]
+}

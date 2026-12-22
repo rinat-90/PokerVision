@@ -1,0 +1,32 @@
+{
+  "name": "@poker-vision/sim-evaluation",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Evaluation-only tools: align a PokerVision recording with simulator ground truth. The only code (with the simulator) allowed to read ground truth.",
+  "exports": {
+    ".": "./src/align.ts"
+  },
+  "bin": {
+    "sim-compare": "./src/compare.ts"
+  },
+  "scripts": {
+    "compare": "tsx src/compare.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "build-templates": "tsx src/build-templates.ts",
+    "score-cards": "tsx src/score-cards.ts",
+    "calibrate-thresholds": "tsx src/calibrate-thresholds.ts",
+    "build-number-templates": "tsx src/build-number-templates.ts",
+    "calibrate-number-thresholds": "tsx src/calibrate-number-thresholds.ts",
+    "score-numbers": "tsx src/score-numbers.ts"
+  },
+  "devDependencies": {
+    "tsx": "^4.0.0"
+  },
+  "dependencies": {
+    "@poker-vision/sim-core": "workspace:*",
+    "@poker-vision/card-recognition": "workspace:*",
+    "@poker-vision/numeric-recognition": "workspace:*"
+  }
+}

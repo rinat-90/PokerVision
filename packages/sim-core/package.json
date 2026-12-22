@@ -1,0 +1,17 @@
+{
+  "name": "@poker-vision/sim-core",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Deterministic NLHE hand simulator core: rules, seeded dealing, scripted scenarios, ground truth. Never imported by recognition code (see tools/check-architecture.mjs).",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@poker-vision/poker-engine": "workspace:*"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  }
+}

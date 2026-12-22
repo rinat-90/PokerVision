@@ -1,0 +1,970 @@
+{
+  "createdAt": "2026-12-09T01:38:19.717Z",
+  "split": "calibration",
+  "recordings": [
+    "seed-201",
+    "seed-202",
+    "seed-203"
+  ],
+  "hands": 45,
+  "templates": {
+    "source": "~/Movies/PokerVision/datasets/cards-v1/templates (seed-101, seed-102, seed-103)",
+    "createdAt": "2026-12-09T01:31:38.070Z",
+    "thresholds": {
+      "rank": {
+        "minScore": 0.89,
+        "minMargin": 0.1
+      },
+      "suit": {
+        "minScore": 0.88,
+        "minMargin": 0.15
+      }
+    }
+  },
+  "note": "Simulator recordings only. Not evidence of accuracy on any real poker client.",
+  "instancesByCategory": {
+    "readable": 549,
+    "masked": 132,
+    "faceDown": 2090,
+    "empty": 716,
+    "transition": 5541
+  },
+  "partlyCoveredReadable": 75,
+  "framesRepresented": 111265,
+  "targets": {
+    "F1": {
+      "target": ">= 99.9% conditional accuracy, n >= 3000",
+      "k": 549,
+      "n": 549,
+      "rate": 1,
+      "wilson95": [
+        0.9930511741518727,
+        1
+      ],
+      "handBootstrap95": [
+        1,
+        1
+      ],
+      "sampleOk": false,
+      "met": false
+    },
+    "F2": {
+      "target": "<= 1% declined readable cards, n >= 3000",
+      "k": 0,
+      "n": 549,
+      "rate": 0,
+      "wilson95": [
+        0,
+        0.006948825848127202
+      ],
+      "handBootstrap95": [
+        0,
+        0
+      ],
+      "sampleOk": false,
+      "met": false
+    },
+    "F4": {
+      "target": "100% masked index regions unknown, n >= 500",
+      "k": 132,
+      "n": 132,
+      "rate": 1,
+      "wilson95": [
+        0.9717200032979587,
+        1
+      ],
+      "handBootstrap95": [
+        1,
+        1
+      ],
+      "sampleOk": false,
+      "met": false
+    },
+    "perCardSample": {
+      "target": ">= 25 readable instances per card",
+      "min": 2,
+      "cardsSeen": 52,
+      "met": false
+    }
+  },
+  "metrics": {
+    "cardIdentityAccuracy": {
+      "k": 549,
+      "n": 549,
+      "rate": 1,
+      "wilson95": [
+        0.9930511741518727,
+        1
+      ],
+      "handBootstrap95": [
+        1,
+        1
+      ]
+    },
+    "rankAccuracy": {
+      "k": 549,
+      "n": 549,
+      "rate": 1,
+      "wilson95": [
+        0.9930511741518727,
+        1
+      ],
+      "handBootstrap95": [
+        1,
+        1
+      ]
+    },
+    "suitAccuracy": {
+      "k": 549,
+      "n": 549,
+      "rate": 1,
+      "wilson95": [
+        0.9930511741518727,
+        1
+      ],
+      "handBootstrap95": [
+        1,
+        1
+      ]
+    },
+    "coverage": {
+      "k": 549,
+      "n": 549,
+      "rate": 1,
+      "wilson95": [
+        0.9930511741518727,
+        1
+      ],
+      "handBootstrap95": [
+        1,
+        1
+      ]
+    },
+    "unknownRateReadable": {
+      "k": 0,
+      "n": 549,
+      "rate": 0,
+      "wilson95": [
+        0,
+        0.006948825848127202
+      ],
+      "handBootstrap95": [
+        0,
+        0
+      ]
+    },
+    "falsePositiveRate": {
+      "k": 0,
+      "n": 8479,
+      "rate": 0,
+      "wilson95": [
+        0,
+        0.00045286711471778505
+      ],
+      "handBootstrap95": [
+        0,
+        0
+      ]
+    },
+    "falsePositivesByCategory": {
+      "masked": {
+        "k": 0,
+        "n": 132,
+        "rate": 0,
+        "wilson95": [
+          0,
+          0.028279996702041194
+        ],
+        "handBootstrap95": [
+          0,
+          0
+        ]
+      },
+      "faceDown": {
+        "k": 0,
+        "n": 2090,
+        "rate": 0,
+        "wilson95": [
+          0,
+          0.0018347137624928267
+        ],
+        "handBootstrap95": [
+          0,
+          0
+        ]
+      },
+      "empty": {
+        "k": 0,
+        "n": 716,
+        "rate": 0,
+        "wilson95": [
+          4.3136643144804146e-19,
+          0.005336729636075492
+        ],
+        "handBootstrap95": [
+          0,
+          0
+        ]
+      },
+      "transition": {
+        "k": 0,
+        "n": 5541,
+        "rate": 0,
+        "wilson95": [
+          0,
+          0.0006928241196285931
+        ],
+        "handBootstrap95": [
+          0,
+          0
+        ]
+      }
+    },
+    "candidateAccuracyBeforeRejection": {
+      "k": 549,
+      "n": 549,
+      "rate": 1,
+      "wilson95": [
+        0.9930511741518727,
+        1
+      ],
+      "handBootstrap95": [
+        1,
+        1
+      ]
+    }
+  },
+  "byCard": {
+    "2c": {
+      "readable": 14,
+      "correct": 14,
+      "declined": 0,
+      "wrong": 0,
+      "accuracy": 1,
+      "coverage": 1
+    },
+    "3h": {
+      "readable": 9,
+      "correct": 9,
+      "declined": 0,
+      "wrong": 0,
+      "accuracy": 1,
+      "coverage": 1
+    },
+    "2h": {
+      "readable": 8,
+      "correct": 8,
+      "declined": 0,
+      "wrong": 0,
+      "accuracy": 1,
+      "coverage": 1
+    },
+    "Jd": {
+      "readable": 14,
+      "correct": 14,
+      "declined": 0,
+      "wrong": 0,
+      "accuracy": 1,
+      "coverage": 1
+    },
+    "8c": {
+      "readable": 5,
+      "correct": 5,
+      "declined": 0,
+      "wrong": 0,
+      "accuracy": 1,
+      "coverage": 1
+    },
+    "2s": {
+      "readable": 20,
+      "correct": 20,
+      "declined": 0,
+      "wrong": 0,
+      "accuracy": 1,
+      "coverage": 1
+    },
+    "Ac": {
+      "readable": 10,
+      "correct": 10,
+      "declined": 0,
+      "wrong": 0,
+      "accuracy": 1,
+      "coverage": 1
+    },
+    "3s": {
+      "readable": 11,
+      "correct": 11,
+      "declined": 0,
+      "wrong": 0,
+      "accuracy": 1,
+      "coverage": 1
+    },
+    "6d": {
+      "readable": 12,
+      "correct": 12,
+      "declined": 0,
+      "wrong": 0,
+      "accuracy": 1,
+      "coverage": 1
+    },
+    "5c": {
+      "readable": 9,
+      "correct": 9,
+      "declined": 0,
+      "wrong": 0,
+      "accuracy": 1,
+      "coverage": 1
+    },
+    "6c": {
+      "readable": 12,
+      "correct": 12,
+      "declined": 0,
+      "wrong": 0,
+      "accuracy": 1,
+      "coverage": 1
+    },
+    "7h": {
+      "readable": 8,
+      "correct": 8,
+      "declined": 0,
+      "wrong": 0,
+      "accuracy": 1,
+      "coverage": 1
+    },
+    "Qc": {
+      "readable": 16,
+      "correct": 16,
+      "declined": 0,
+      "wrong": 0,
+      "accuracy": 1,
+      "coverage": 1
+    },
+    "Kh": {
+      "readable": 14,
+      "correct": 14,
+      "declined": 0,
+      "wrong": 0,
+      "accuracy": 1,
+      "coverage": 1
+    },
+    "4c": {
+      "readable": 13,
+      "correct": 13,
+      "declined": 0,
+      "wrong": 0,
+      "accuracy": 1,
+      "coverage": 1
+    },
+    "9h": {
+      "readable": 18,
+      "correct": 18,
+      "declined": 0,
+      "wrong": 0,
+      "accuracy": 1,
+      "coverage": 1
+    },
+    "Qs": {
+      "readable": 14,
+      "correct": 14,
+      "declined": 0,
+      "wrong": 0,
+      "accuracy": 1,
+      "coverage": 1
+    },
+    "Kc": {
+      "readable": 19,
+      "correct": 19,
+      "declined": 0,
+      "wrong": 0,
+      "accuracy": 1,
+      "coverage": 1
+    },
+    "Qh": {
+      "readable": 11,
+      "correct": 11,
+      "declined": 0,
+      "wrong": 0,
+      "accuracy": 1,
+      "coverage": 1
+    },
+    "9d": {
+      "readable": 7,
+      "correct": 7,
+      "declined": 0,
+      "wrong": 0,
+      "accuracy": 1,
+      "coverage": 1
+    },
+    "Qd": {
+      "readable": 13,
+      "correct": 13,
+      "declined": 0,
+      "wrong": 0,
+      "accuracy": 1,
+      "coverage": 1
+    },
+    "6h": {
+      "readable": 14,
+      "correct": 14,
+      "declined": 0,
+      "wrong": 0,
+      "accuracy": 1,
+      "coverage": 1
+    },
+    "Ad": {
+      "readable": 2,
+      "correct": 2,
+      "declined": 0,
+      "wrong": 0,
+      "accuracy": 1,
+      "coverage": 1
+    },
+    "Ts": {
+      "readable": 6,
+      "correct": 6,
+      "declined": 0,
+      "wrong": 0,
+      "accuracy": 1,
+      "coverage": 1
+    },
+    "Kd": {
+      "readable": 6,
+      "correct": 6,
+      "declined": 0,
+      "wrong": 0,
+      "accuracy": 1,
+      "coverage": 1
+    },
+    "Th": {
+      "readable": 12,
+      "correct": 12,
+      "declined": 0,
+      "wrong": 0,
+      "accuracy": 1,
+      "coverage": 1
+    },
+    "2d": {
+      "readable": 28,
+      "correct": 28,
+      "declined": 0,
+      "wrong": 0,
+      "accuracy": 1,
+      "coverage": 1
+    },
+    "9s": {
+      "readable": 11,
+      "correct": 11,
+      "declined": 0,
+      "wrong": 0,
+      "accuracy": 1,
+      "coverage": 1
+    },
+    "Jh": {
+      "readable": 5,
+      "correct": 5,
+      "declined": 0,
+      "wrong": 0,
+      "accuracy": 1,
+      "coverage": 1
+    },
+    "5d": {
+      "readable": 7,
+      "correct": 7,
+      "declined": 0,
+      "wrong": 0,
+      "accuracy": 1,
+      "coverage": 1
+    },
+    "6s": {
+      "readable": 5,
+      "correct": 5,
+      "declined": 0,
+      "wrong": 0,
+      "accuracy": 1,
+      "coverage": 1
+    },
+    "3c": {
+      "readable": 8,
+      "correct": 8,
+      "declined": 0,
+      "wrong": 0,
+      "accuracy": 1,
+      "coverage": 1
+    },
+    "8h": {
+      "readable": 4,
+      "correct": 4,
+      "declined": 0,
+      "wrong": 0,
+      "accuracy": 1,
+      "coverage": 1
+    },
+    "5s": {
+      "readable": 10,
+      "correct": 10,
+      "declined": 0,
+      "wrong": 0,
+      "accuracy": 1,
+      "coverage": 1
+    },
+    "Td": {
+      "readable": 12,
+      "correct": 12,
+      "declined": 0,
+      "wrong": 0,
+      "accuracy": 1,
+      "coverage": 1
+    },
+    "As": {
+      "readable": 9,
+      "correct": 9,
+      "declined": 0,
+      "wrong": 0,
+      "accuracy": 1,
+      "coverage": 1
+    },
+    "7c": {
+      "readable": 18,
+      "correct": 18,
+      "declined": 0,
+      "wrong": 0,
+      "accuracy": 1,
+      "coverage": 1
+    },
+    "8s": {
+      "readable": 5,
+      "correct": 5,
+      "declined": 0,
+      "wrong": 0,
+      "accuracy": 1,
+      "coverage": 1
+    },
+    "8d": {
+      "readable": 14,
+      "correct": 14,
+      "declined": 0,
+      "wrong": 0,
+      "accuracy": 1,
+      "coverage": 1
+    },
+    "3d": {
+      "readable": 7,
+      "correct": 7,
+      "declined": 0,
+      "wrong": 0,
+      "accuracy": 1,
+      "coverage": 1
+    },
+    "4s": {
+      "readable": 10,
+      "correct": 10,
+      "declined": 0,
+      "wrong": 0,
+      "accuracy": 1,
+      "coverage": 1
+    },
+    "7d": {
+      "readable": 10,
+      "correct": 10,
+      "declined": 0,
+      "wrong": 0,
+      "accuracy": 1,
+      "coverage": 1
+    },
+    "9c": {
+      "readable": 7,
+      "correct": 7,
+      "declined": 0,
+      "wrong": 0,
+      "accuracy": 1,
+      "coverage": 1
+    },
+    "4h": {
+      "readable": 11,
+      "correct": 11,
+      "declined": 0,
+      "wrong": 0,
+      "accuracy": 1,
+      "coverage": 1
+    },
+    "7s": {
+      "readable": 7,
+      "correct": 7,
+      "declined": 0,
+      "wrong": 0,
+      "accuracy": 1,
+      "coverage": 1
+    },
+    "5h": {
+      "readable": 9,
+      "correct": 9,
+      "declined": 0,
+      "wrong": 0,
+      "accuracy": 1,
+      "coverage": 1
+    },
+    "Jc": {
+      "readable": 18,
+      "correct": 18,
+      "declined": 0,
+      "wrong": 0,
+      "accuracy": 1,
+      "coverage": 1
+    },
+    "Tc": {
+      "readable": 4,
+      "correct": 4,
+      "declined": 0,
+      "wrong": 0,
+      "accuracy": 1,
+      "coverage": 1
+    },
+    "4d": {
+      "readable": 11,
+      "correct": 11,
+      "declined": 0,
+      "wrong": 0,
+      "accuracy": 1,
+      "coverage": 1
+    },
+    "Ks": {
+      "readable": 9,
+      "correct": 9,
+      "declined": 0,
+      "wrong": 0,
+      "accuracy": 1,
+      "coverage": 1
+    },
+    "Js": {
+      "readable": 8,
+      "correct": 8,
+      "declined": 0,
+      "wrong": 0,
+      "accuracy": 1,
+      "coverage": 1
+    },
+    "Ah": {
+      "readable": 5,
+      "correct": 5,
+      "declined": 0,
+      "wrong": 0,
+      "accuracy": 1,
+      "coverage": 1
+    }
+  },
+  "byPosition": {
+    "hero": {
+      "readable": 183,
+      "correct": 183,
+      "declined": 0,
+      "wrong": 0,
+      "accuracy": 1,
+      "coverage": 1
+    },
+    "flop-1": {
+      "readable": 83,
+      "correct": 83,
+      "declined": 0,
+      "wrong": 0,
+      "accuracy": 1,
+      "coverage": 1
+    },
+    "flop-2": {
+      "readable": 63,
+      "correct": 63,
+      "declined": 0,
+      "wrong": 0,
+      "accuracy": 1,
+      "coverage": 1
+    },
+    "flop-3": {
+      "readable": 74,
+      "correct": 74,
+      "declined": 0,
+      "wrong": 0,
+      "accuracy": 1,
+      "coverage": 1
+    },
+    "turn": {
+      "readable": 46,
+      "correct": 46,
+      "declined": 0,
+      "wrong": 0,
+      "accuracy": 1,
+      "coverage": 1
+    },
+    "river": {
+      "readable": 24,
+      "correct": 24,
+      "declined": 0,
+      "wrong": 0,
+      "accuracy": 1,
+      "coverage": 1
+    },
+    "opponent-seat-1": {
+      "readable": 27,
+      "correct": 27,
+      "declined": 0,
+      "wrong": 0,
+      "accuracy": 1,
+      "coverage": 1
+    },
+    "opponent-seat-4": {
+      "readable": 13,
+      "correct": 13,
+      "declined": 0,
+      "wrong": 0,
+      "accuracy": 1,
+      "coverage": 1
+    },
+    "opponent-seat-6": {
+      "readable": 8,
+      "correct": 8,
+      "declined": 0,
+      "wrong": 0,
+      "accuracy": 1,
+      "coverage": 1
+    },
+    "opponent-seat-5": {
+      "readable": 10,
+      "correct": 10,
+      "declined": 0,
+      "wrong": 0,
+      "accuracy": 1,
+      "coverage": 1
+    },
+    "opponent-seat-3": {
+      "readable": 10,
+      "correct": 10,
+      "declined": 0,
+      "wrong": 0,
+      "accuracy": 1,
+      "coverage": 1
+    },
+    "opponent-seat-2": {
+      "readable": 8,
+      "correct": 8,
+      "declined": 0,
+      "wrong": 0,
+      "accuracy": 1,
+      "coverage": 1
+    }
+  },
+  "byStreet": {
+    "preflop": {
+      "readable": 154,
+      "correct": 154,
+      "declined": 0,
+      "wrong": 0,
+      "accuracy": 1,
+      "coverage": 1
+    },
+    "flop": {
+      "readable": 177,
+      "correct": 177,
+      "declined": 0,
+      "wrong": 0,
+      "accuracy": 1,
+      "coverage": 1
+    },
+    "turn": {
+      "readable": 84,
+      "correct": 84,
+      "declined": 0,
+      "wrong": 0,
+      "accuracy": 1,
+      "coverage": 1
+    },
+    "river": {
+      "readable": 44,
+      "correct": 44,
+      "declined": 0,
+      "wrong": 0,
+      "accuracy": 1,
+      "coverage": 1
+    },
+    "showdown": {
+      "readable": 80,
+      "correct": 80,
+      "declined": 0,
+      "wrong": 0,
+      "accuracy": 1,
+      "coverage": 1
+    },
+    "complete": {
+      "readable": 10,
+      "correct": 10,
+      "declined": 0,
+      "wrong": 0,
+      "accuracy": 1,
+      "coverage": 1
+    }
+  },
+  "partlyCovered": {
+    "fully visible": {
+      "readable": 474,
+      "correct": 474,
+      "declined": 0,
+      "wrong": 0,
+      "accuracy": 1,
+      "coverage": 1
+    },
+    "lower part covered": {
+      "readable": 75,
+      "correct": 75,
+      "declined": 0,
+      "wrong": 0,
+      "accuracy": 1,
+      "coverage": 1
+    }
+  },
+  "confidenceCalibration": [
+    {
+      "confidence": "0-0.25",
+      "candidates": 0,
+      "candidateAccuracy": null,
+      "accepted": 0
+    },
+    {
+      "confidence": "0.25-0.5",
+      "candidates": 0,
+      "candidateAccuracy": null,
+      "accepted": 0
+    },
+    {
+      "confidence": "0.5-0.75",
+      "candidates": 549,
+      "candidateAccuracy": 1,
+      "accepted": 549
+    },
+    {
+      "confidence": "0.75-0.9",
+      "candidates": 0,
+      "candidateAccuracy": null,
+      "accepted": 0
+    },
+    {
+      "confidence": "0.9-1",
+      "candidates": 0,
+      "candidateAccuracy": null,
+      "accepted": 0
+    }
+  ],
+  "performance": {
+    "hardware": {
+      "chip": "Apple M5 Pro",
+      "macOS": "26.7.3",
+      "cores": 18,
+      "memoryGb": 48
+    },
+    "capture": {
+      "resolution": [
+        "2560x1664"
+      ],
+      "encoder": "H.264 AVAssetWriter, variable frame rate, max 30 fps"
+    },
+    "totalFrames": 6938,
+    "totalVisualStates": 2116,
+    "recordedSeconds": 550.45775571,
+    "processingSeconds": 29.721452667,
+    "framesPerSecond": 233.4340813598026,
+    "realTimeFactor": 18.520553550236738,
+    "recognitionMsPerVisualState": {
+      "meanOfMeans": 1.1964296249580204,
+      "worstP95": 1.7787090000001626,
+      "max": 7.462416999999988
+    },
+    "cpuSecondsPerRecordedMinute": 6.2768608565491615,
+    "peakRssMb": 261.984375,
+    "note": "CPU includes the node process only; ffmpeg decoding runs in a child process and is excluded from cpu figures but included in wall time.",
+    "perRecording": [
+      {
+        "wallMs": 9459.42675,
+        "decodeAndRecognizeMs": 9459.42675,
+        "framesPerSecond": 242.50940999146695,
+        "recognitionMsPerState": {
+          "mean": 1.2224274608938508,
+          "p50": 1.1665419999999358,
+          "p95": 1.7787090000001626,
+          "max": 7.462416999999988
+        },
+        "cpuUserMs": 12707.179,
+        "cpuSystemMs": 3145.991,
+        "peakRssMb": 231.390625,
+        "recording": "seed-201",
+        "frames": 2294,
+        "states": 716,
+        "width": 2560,
+        "height": 1664,
+        "durationSec": 186.112639709
+      },
+      {
+        "wallMs": 10348.202667000001,
+        "decodeAndRecognizeMs": 10348.202667000001,
+        "framesPerSecond": 230.57144093329921,
+        "recognitionMsPerState": {
+          "mean": 1.1966783856114567,
+          "p50": 1.1763339999997697,
+          "p95": 1.7364999999990687,
+          "max": 2.6013329999987036
+        },
+        "cpuUserMs": 16216.182,
+        "cpuSystemMs": 4371.044,
+        "peakRssMb": 261.21875,
+        "recording": "seed-202",
+        "frames": 2386,
+        "states": 695,
+        "width": 2560,
+        "height": 1664,
+        "durationSec": 187.843411959
+      },
+      {
+        "wallMs": 9913.823249999998,
+        "decodeAndRecognizeMs": 9913.823249999998,
+        "framesPerSecond": 227.7627856639466,
+        "recognitionMsPerState": {
+          "mean": 1.1701830283687535,
+          "p50": 1.1334160000005795,
+          "p95": 1.7026249999980791,
+          "max": 2.741582999999082
+        },
+        "cpuUserMs": 16432.597,
+        "cpuSystemMs": 4712.786,
+        "peakRssMb": 261.984375,
+        "recording": "seed-203",
+        "frames": 2258,
+        "states": 705,
+        "width": 2560,
+        "height": 1664,
+        "durationSec": 176.501704042
+      }
+    ]
+  },
+  "temporal": {
+    "events": 197,
+    "contradictions": [
+      {
+        "recording": "seed-202",
+        "type": "identityChanged",
+        "wallClockMs": 1796779327270,
+        "frame": 890,
+        "detail": "board-0: 4c then Qd without the slot emptying"
+      },
+      {
+        "recording": "seed-202",
+        "type": "identityChanged",
+        "wallClockMs": 1796779327270,
+        "frame": 890,
+        "detail": "board-1: 6h then Ks without the slot emptying"
+      },
+      {
+        "recording": "seed-202",
+        "type": "identityChanged",
+        "wallClockMs": 1796779327270,
+        "frame": 890,
+        "detail": "board-2: 3h then 5s without the slot emptying"
+      }
+    ]
+  },
+  "failureExamples": []
+}

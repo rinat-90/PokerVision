@@ -1,3 +1,13 @@
+/*
+ * SELF-REFERENTIAL TEMPLATE EXPERIMENT — NOT EVIDENCE OF CARD RECOGNITION.
+ *
+ * The rank/suit templates used here are cut from frames of the same
+ * recording that is then "recognized". PokerVision ships no labelled
+ * template library, so these results do not show that any card can be
+ * recognized in general. Kept only as a
+ * regression signal for the mask/similarity code until a labelled
+ * template set (docs/TESTING_STRATEGY.md, dataset D3) replaces it.
+ */
 import {
   describe,
   expect,
@@ -203,7 +213,7 @@ async function recognizeBoard(
 }
 
 describe(
-  "Board card recognition on real video",
+  "[self-referential templates] Board card recognition on real video",
   () => {
     const videoPath =
       fileURLToPath(

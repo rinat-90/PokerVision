@@ -1,4 +1,8 @@
 import {
+  debugOutputPath
+} from "../test-support/debug-output.js";
+
+import {
   describe,
   it
 } from "vitest";
@@ -145,12 +149,9 @@ describe(
             );
 
             const outputPath =
-              fileURLToPath(
-                new URL(
-                  `../../../video/fixtures/real/bet-amount-${timestampSeconds}s-seat-${region.seatIndex}.png`,
-                  import.meta.url
-                )
-              );
+              debugOutputPath(
+              `bet-amount-${timestampSeconds}s-seat-${region.seatIndex}.png`
+            );
 
             await sharp(
               cropped.data,

@@ -1,4 +1,8 @@
 import {
+  debugOutputPath as debugFilePath
+} from "../test-support/debug-output.js";
+
+import {
   describe,
   expect,
   it
@@ -63,44 +67,29 @@ describe(
           );
 
         const outputPath =
-          fileURLToPath(
-            new URL(
-              "../../../video/fixtures/real/table-crop.png",
-              import.meta.url
-            )
-          );
+          debugFilePath(
+              "table-crop.png"
+            );
 
         const sceneOutputPath =
-          fileURLToPath(
-            new URL(
-              "../../../video/fixtures/real/table-scene-crop.png",
-              import.meta.url
-            )
-          );
+          debugFilePath(
+              "table-scene-crop.png"
+            );
 
         const seatDebugOutputPath =
-          fileURLToPath(
-            new URL(
-              "../../../video/fixtures/real/seat-layout-debug.png",
-              import.meta.url
-            )
-          );
+          debugFilePath(
+              "seat-layout-debug.png"
+            );
 
         const seatRegionsDebugOutputPath =
-          fileURLToPath(
-            new URL(
-              "../../../video/fixtures/real/seat-regions-debug.png",
-              import.meta.url
-            )
-          );
+          debugFilePath(
+              "seat-regions-debug.png"
+            );
 
         const debugOutputPath =
-          fileURLToPath(
-            new URL(
-              "../../../video/fixtures/real/card-detection-debug.png",
-              import.meta.url
-            )
-          );
+          debugFilePath(
+              "card-detection-debug.png"
+            );
 
         const frames =
           await extractFrames(
@@ -570,11 +559,8 @@ describe(
             );
 
           const seatCropOutputPath =
-            fileURLToPath(
-              new URL(
-                `../../../video/fixtures/real/seat-${seatRegion.index}.png`,
-                import.meta.url
-              )
+            debugFilePath(
+              `seat-${seatRegion.index}.png`
             );
 
           await sharp(

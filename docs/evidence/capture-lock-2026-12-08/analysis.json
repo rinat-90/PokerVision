@@ -1,0 +1,51 @@
+{
+  "video": "/var/folders/lk/s6flvvz9681g47gcj18sjq0c0000gn/T/pokervision-verify-5a4vrt/recording-2026-12-08_17-34-02.mov",
+  "framesInSidecar": 15893,
+  "framesDecoded": 15893,
+  "videoDurationSec": 600.036667,
+  "lastFramePtsSec": 600.023230041,
+  "maxTimelineDriftMs": 13,
+  "maxDecodedPtsMismatchMs": 0.833,
+  "gaps": [
+    {
+      "afterFrame": 6165,
+      "startPtsSec": 209.7,
+      "durationSec": 59.748,
+      "wallDurationSec": 59.738,
+      "startLocal": "5:37:31 PM",
+      "endLocal": "5:38:31 PM",
+      "events": []
+    }
+  ],
+  "events": [
+    {
+      "event": "recordingStarted",
+      "local": "5:34:02 PM"
+    },
+    {
+      "event": "screenLocked",
+      "local": "5:37:01 PM",
+      "ptsSec": 179.433684041
+    },
+    {
+      "event": "screenUnlocked",
+      "local": "5:38:35 PM",
+      "ptsSec": 273.681027375
+    },
+    {
+      "event": "recordingStopped",
+      "local": "5:44:02 PM",
+      "ptsSec": 600.0359925
+    }
+  ],
+  "checks": {
+    "playable": true,
+    "sidecarContiguous": true,
+    "ptsMonotonic": true,
+    "wallClockMonotonic": true,
+    "timelineMatchesWallClock": true,
+    "noFabricatedFrames": true,
+    "eventsFilePresent": true
+  },
+  "ok": true
+}

@@ -107,6 +107,13 @@ describe("createAnalysisReport", () => {
           ],
           actions: [
             {
+              playerId: "villain",
+              type: "check",
+              amount: 0,
+              amountType: "contribution",
+              street: "flop"
+            },
+            {
               playerId: "hero",
               type: "bet",
               amount: 10,
@@ -145,25 +152,60 @@ describe("createAnalysisReport", () => {
           ],
           actions: [
             {
-              playerId: "hero",
+              playerId: "villain",
               type: "check",
               amount: 0,
               amountType: "contribution",
               street: "turn"
             },
             {
+              playerId: "hero",
+              type: "check",
+              amount: 0,
+              amountType: "contribution",
+              street: "turn"
+            }
+          ]
+        },
+
+        {
+          street: "river",
+          board: [
+            {
+              rank: "2",
+              suit: "clubs"
+            },
+            {
+              rank: "7",
+              suit: "diamonds"
+            },
+            {
+              rank: "K",
+              suit: "spades"
+            },
+            {
+              rank: "3",
+              suit: "hearts"
+            },
+            {
+              rank: "9",
+              suit: "clubs"
+            }
+          ],
+          actions: [
+            {
               playerId: "villain",
               type: "bet",
               amount: 20,
               amountType: "contribution",
-              street: "turn"
+              street: "river"
             },
             {
               playerId: "hero",
               type: "call",
               amount: 20,
               amountType: "contribution",
-              street: "turn"
+              street: "river"
             }
           ]
         }
@@ -195,14 +237,14 @@ describe("createAnalysisReport", () => {
 
     expect(report.summary)
       .toEqual({
-        totalDecisionPoints: 3,
-        analyzedDecisionPoints: 3,
+        totalDecisionPoints: 4,
+        analyzedDecisionPoints: 4,
         skippedDecisionPoints: 0,
         callDecisions: 1
       });
 
     expect(report.decisions)
-      .toHaveLength(3);
+      .toHaveLength(4);
 
     expect(
       report.decisions.map(
@@ -211,6 +253,7 @@ describe("createAnalysisReport", () => {
       )
     )
       .toEqual([
+        "raise",
         "bet",
         "check",
         "call"
@@ -252,7 +295,7 @@ describe("createAnalysisReport", () => {
 
     expect(betDecision)
       .toMatchObject({
-        actionIndex: 2,
+        actionIndex: 3,
         street: "flop",
         action: "bet",
         amount: 10,
@@ -276,7 +319,7 @@ describe("createAnalysisReport", () => {
 
     expect(checkDecision)
       .toMatchObject({
-        actionIndex: 4,
+        actionIndex: 6,
         street: "turn",
         action: "check",
         amount: 0,
@@ -308,8 +351,8 @@ describe("createAnalysisReport", () => {
 
     expect(callDecision)
       .toMatchObject({
-        actionIndex: 6,
-        street: "turn",
+        actionIndex: 8,
+        street: "river",
         action: "call",
         amount: 20,
         status: "analyzed"

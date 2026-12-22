@@ -1,0 +1,78 @@
+{
+  "video": "~/Movies/PokerVision/datasets/cards-v1/heldout/seed-305/recording.mov",
+  "framesInSidecar": 1785,
+  "framesDecoded": 1785,
+  "videoDurationSec": 191.46,
+  "lastFramePtsSec": 191.427454666,
+  "maxTimelineDriftMs": 12,
+  "maxDecodedPtsMismatchMs": 0.833,
+  "gaps": [
+    {
+      "afterFrame": 972,
+      "startPtsSec": 80.55,
+      "durationSec": 4.115,
+      "wallDurationSec": 4.117,
+      "startLocal": "6:42:00 PM",
+      "endLocal": "6:42:04 PM",
+      "events": [
+        "screenLocked@6:42:00 PM",
+        "systemWillSleep@6:42:00 PM",
+        "displayAsleep@6:42:00 PM",
+        "systemDidWake@6:42:04 PM",
+        "screenUnlocked@6:42:04 PM",
+        "displayAwake@6:42:04 PM"
+      ]
+    }
+  ],
+  "events": [
+    {
+      "event": "recordingStarted",
+      "local": "6:40:39 PM"
+    },
+    {
+      "event": "screenLocked",
+      "local": "6:42:00 PM",
+      "ptsSec": 80.719832125
+    },
+    {
+      "event": "systemWillSleep",
+      "local": "6:42:00 PM",
+      "ptsSec": 80.7313945
+    },
+    {
+      "event": "displayAsleep",
+      "local": "6:42:00 PM",
+      "ptsSec": 80.966430583
+    },
+    {
+      "event": "systemDidWake",
+      "local": "6:42:04 PM",
+      "ptsSec": 84.5730485
+    },
+    {
+      "event": "screenUnlocked",
+      "local": "6:42:04 PM",
+      "ptsSec": 84.6081885
+    },
+    {
+      "event": "displayAwake",
+      "local": "6:42:04 PM",
+      "ptsSec": 84.967925667
+    },
+    {
+      "event": "recordingStopped",
+      "local": "6:43:50 PM",
+      "ptsSec": 191.459661125
+    }
+  ],
+  "checks": {
+    "playable": true,
+    "sidecarContiguous": true,
+    "ptsMonotonic": true,
+    "wallClockMonotonic": true,
+    "timelineMatchesWallClock": true,
+    "noFabricatedFrames": true,
+    "eventsFilePresent": true
+  },
+  "ok": true
+}

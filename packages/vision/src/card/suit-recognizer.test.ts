@@ -187,10 +187,11 @@ describe(
             ],
             {
               minimumConfidence:
-                0.7
+                0.6
             }
           );
 
+        // Foreground IoU (see symbol-similarity.ts): 2 shared / 3 union.
         expect(
           recognizer.recognize(
             createMask([
@@ -200,8 +201,29 @@ describe(
           )
         ).toEqual({
           suit: "hearts",
-          confidence: 0.75
+          confidence: 2 / 3
         });
+
+        const defaultRecognizer =
+          new SuitRecognizer([
+            {
+              suit: "hearts",
+              mask:
+                createMask([
+                  1, 1,
+                  0, 0
+                ])
+            }
+          ]);
+
+        expect(
+          defaultRecognizer.recognize(
+            createMask([
+              1, 1,
+              0, 1
+            ])
+          ).suit
+        ).toBeNull();
       }
     );
   }

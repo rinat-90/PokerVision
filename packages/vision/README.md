@@ -267,6 +267,8 @@ river
 
 ## Card Recognition
 
+> **Status (2026-12-08): not working on real footage.** No labelled rank/suit template library exists. The real-video tests build templates from the same video they test, and they still fail. Treat this section as a design description, not a capability.
+
 The package contains preprocessing and recognition infrastructure for:
 
 * Card symbols
@@ -728,7 +730,7 @@ Vision
 ├── Hole-Card Presence                  ✅
 ├── Board Detection                     ✅
 ├── Street Detection                    ✅
-├── Card Recognition Foundation         ✅
+├── Card Recognition Foundation         ⚠️ engine only, no templates
 ├── Bet-Chip Detection                  ✅
 ├── Bet Amount OCR                      ✅
 ├── Explicit Action Labels              ✅

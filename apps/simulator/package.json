@@ -1,0 +1,25 @@
+{
+  "name": "@poker-vision/simulator",
+  "private": true,
+  "version": "0.1.0",
+  "productName": "PokerVision Simulator",
+  "description": "Minimal deterministic 6-max NLHE table: rendered pixels for capture plus independent ground truth (never read by recognition).",
+  "main": "dist/main/main.cjs",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "start": "node scripts/launch.mjs",
+    "sim": "node scripts/build.mjs && node scripts/launch.mjs",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@poker-vision/sim-core": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.3",
+    "electron": "^45.6.1",
+    "esbuild": "^0.28.2",
+    "typescript": "^7.0.2",
+    "vitest": "^5.0.0"
+  }
+}

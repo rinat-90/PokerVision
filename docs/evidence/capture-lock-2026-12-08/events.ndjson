@@ -1,0 +1,4 @@
+{"wallClockMs":1796776442181,"framesWrittenSoFar":0,"event":"recordingStarted"}
+{"framesWrittenSoFar":5276,"ptsSec":179.43368404099999,"wallClockMs":1796776621589,"event":"screenLocked"}
+{"wallClockMs":1796776715825,"event":"screenUnlocked","ptsSec":273.68102737499999,"framesWrittenSoFar":6288}
+{"wallClockMs":1796777042178,"event":"recordingStopped","ptsSec":600.03599250000002,"framesWrittenSoFar":15893}

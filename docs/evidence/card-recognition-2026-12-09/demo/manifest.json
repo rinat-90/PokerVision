@@ -1,0 +1,79 @@
+{
+  "runId": "run-2026-12-09-02-48-33-scenario-12-showdown",
+  "simulatorVersion": "0.1.0",
+  "layout": {
+    "id": "table-v1",
+    "width": 1280,
+    "height": 800
+  },
+  "windowTitle": "PokerVision Simulator",
+  "options": {
+    "seed": 1,
+    "hands": 1,
+    "scenario": "12-showdown",
+    "delayMs": 1500,
+    "smallBlind": 50,
+    "bigBlind": 100,
+    "stacks": 10000,
+    "hero": 0,
+    "button": 3,
+    "autostartMs": 7000,
+    "exitWhenDone": true,
+    "occlusions": 0.3,
+    "fadeMs": 250
+  },
+  "scenario": {
+    "id": "12-showdown",
+    "title": "Hero calls, bets the river and wins at showdown",
+    "expected": {
+      "endStreet": "river",
+      "showdown": true,
+      "board": "8d 8c 3s Th 2c",
+      "uncalled": [],
+      "pots": [
+        {
+          "amount": 2400,
+          "eligible": [
+            1,
+            5
+          ],
+          "winners": [
+            1
+          ]
+        }
+      ],
+      "payouts": {
+        "1": 2400
+      },
+      "finalStacks": {
+        "1": 11250,
+        "2": 9900,
+        "3": 10000,
+        "4": 10000,
+        "5": 8850,
+        "6": 10000
+      },
+      "labels": [
+        "Fold",
+        "Fold",
+        "Raise to 250",
+        "Fold",
+        "Call 200",
+        "Fold",
+        "Check",
+        "Bet 300",
+        "Call 300",
+        "Check",
+        "Check",
+        "Bet 600",
+        "Call 600"
+      ]
+    }
+  },
+  "hands": [
+    "12-showdown"
+  ],
+  "states": 24,
+  "createdAt": "2026-12-09T02:48:33.231Z",
+  "note": "Evaluation-only files. Recognition code must never read this folder."
+}

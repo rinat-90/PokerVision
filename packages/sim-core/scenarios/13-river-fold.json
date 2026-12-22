@@ -1,0 +1,106 @@
+{
+  "id": "13-river-fold",
+  "title": "River bet, fold: no showdown",
+  "covers": [
+    "hand ending without showdown",
+    "multiple streets",
+    "uncalled bet returned"
+  ],
+  "smallBlind": 50,
+  "bigBlind": 100,
+  "seats": {
+    "1": [
+      "Hero",
+      10000
+    ],
+    "2": [
+      "Marlow",
+      10000
+    ],
+    "3": [
+      "Juniper",
+      10000
+    ],
+    "4": [
+      "Okafor",
+      10000
+    ],
+    "5": [
+      "Sasha",
+      10000
+    ],
+    "6": [
+      "Delgado",
+      10000
+    ]
+  },
+  "button": 6,
+  "hero": 1,
+  "hole": {
+    "1": "Js5h"
+  },
+  "board": "7c6c2dQsKh",
+  "actions": [
+    "s3 raise 300",
+    "s4 fold",
+    "s5 fold",
+    "s6 fold",
+    "s1 fold",
+    "s2 call",
+    "s2 check",
+    "s3 bet 300",
+    "s2 call",
+    "s2 check",
+    "s3 check",
+    "s2 bet 1200",
+    "s3 fold"
+  ],
+  "expected": {
+    "endStreet": "river",
+    "showdown": false,
+    "board": "7c 6c 2d Qs Kh",
+    "uncalled": [
+      {
+        "seat": 2,
+        "amount": 1200
+      }
+    ],
+    "pots": [
+      {
+        "amount": 1250,
+        "eligible": [
+          2
+        ],
+        "winners": [
+          2
+        ]
+      }
+    ],
+    "payouts": {
+      "2": 1250
+    },
+    "finalStacks": {
+      "1": 9950,
+      "2": 10650,
+      "3": 9400,
+      "4": 10000,
+      "5": 10000,
+      "6": 10000
+    },
+    "labels": [
+      "Raise to 300",
+      "Fold",
+      "Fold",
+      "Fold",
+      "Fold",
+      "Call 200",
+      "Check",
+      "Bet 300",
+      "Call 300",
+      "Check",
+      "Check",
+      "Bet 1,200",
+      "Fold"
+    ]
+  }
+}

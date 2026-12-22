@@ -1,0 +1,18 @@
+{
+  "width": 2304,
+  "height": 1504,
+  "source": "templates/seed-503 frame 200",
+  "money": "chips",
+  "expected": {
+    "pot-main": "0",
+    "pot-total": "75",
+    "seat-0-stack": "160,810",
+    "seat-1-stack": "88,042",
+    "seat-2-stack": "62,438",
+    "seat-3-stack": "29,059",
+    "seat-4-stack": "29,671",
+    "seat-4-bet": "25",
+    "seat-5-stack": "35,881",
+    "seat-5-bet": "50"
+  }
+}

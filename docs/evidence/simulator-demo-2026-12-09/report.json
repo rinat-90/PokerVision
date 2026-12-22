@@ -1,0 +1,459 @@
+{
+  "video": "~/Movies/PokerVision/recording-2026-12-08_17-55-48.mov",
+  "runDir": "~/Movies/PokerVision/simulator/run-2026-12-09-00-55-44-scenario-04-three-bet",
+  "runId": "run-2026-12-09-00-55-44-scenario-04-three-bet",
+  "framesInSidecar": 569,
+  "decodedFrames": 569,
+  "resolution": "2560x1664",
+  "truthStates": 24,
+  "statesWithFrames": 24,
+  "statesWithoutFrames": [],
+  "framesBeforeFirstState": 122,
+  "framesAfterLastState": 27,
+  "scenarioCheck": {
+    "id": "04-three-bet",
+    "matches": true,
+    "differences": []
+  },
+  "checks": {
+    "decodedFramesMatchSidecar": true,
+    "recordingCoversRun": true,
+    "everyStateHasAFrame": true,
+    "scenarioMatchesExpected": true
+  },
+  "ok": true,
+  "states": [
+    {
+      "stateId": 0,
+      "handId": "04-three-bet",
+      "type": "handStart",
+      "description": "Hand starts",
+      "startMs": 1796777752236,
+      "endMs": 1796777753752,
+      "frames": 44,
+      "representative": {
+        "height": 1664,
+        "frame": 165,
+        "hostTimeSec": 213793.228824125,
+        "ptsSec": 5.619101626,
+        "wallClockMs": 1796777753729,
+        "width": 2560
+      },
+      "firstFrame": 122
+    },
+    {
+      "stateId": 1,
+      "handId": "04-three-bet",
+      "type": "blinds",
+      "description": "Seat 1 posts SB 50, seat 2 posts BB 100",
+      "startMs": 1796777753752,
+      "endMs": 1796777755269,
+      "frames": 45,
+      "representative": {
+        "height": 1664,
+        "ptsSec": 7.147647626,
+        "hostTimeSec": 213794.757370125,
+        "wallClockMs": 1796777755257,
+        "width": 2560,
+        "frame": 210
+      },
+      "firstFrame": 166
+    },
+    {
+      "stateId": 2,
+      "handId": "04-three-bet",
+      "type": "deal",
+      "description": "Hole cards dealt",
+      "startMs": 1796777755269,
+      "endMs": 1796777756785,
+      "frames": 44,
+      "representative": {
+        "height": 1664,
+        "frame": 254,
+        "hostTimeSec": 213796.253547791,
+        "ptsSec": 8.643825292,
+        "wallClockMs": 1796777756753,
+        "width": 2560
+      },
+      "firstFrame": 211
+    },
+    {
+      "stateId": 3,
+      "handId": "04-three-bet",
+      "type": "action",
+      "description": "Seat 3 raises to 300",
+      "startMs": 1796777756785,
+      "endMs": 1796777758302,
+      "frames": 45,
+      "representative": {
+        "height": 1664,
+        "ptsSec": 10.178615667,
+        "hostTimeSec": 213797.788338166,
+        "wallClockMs": 1796777758288,
+        "width": 2560,
+        "frame": 299
+      },
+      "firstFrame": 255
+    },
+    {
+      "stateId": 4,
+      "handId": "04-three-bet",
+      "type": "action",
+      "description": "Seat 4 folds",
+      "startMs": 1796777758302,
+      "endMs": 1796777759818,
+      "frames": 44,
+      "representative": {
+        "height": 1664,
+        "frame": 343,
+        "hostTimeSec": 213799.286097041,
+        "ptsSec": 11.676374542,
+        "wallClockMs": 1796777759786,
+        "width": 2560
+      },
+      "firstFrame": 300
+    },
+    {
+      "stateId": 5,
+      "handId": "04-three-bet",
+      "type": "action",
+      "description": "Seat 5 raises to 900",
+      "startMs": 1796777759818,
+      "endMs": 1796777761335,
+      "frames": 45,
+      "representative": {
+        "height": 1664,
+        "ptsSec": 13.202906167,
+        "hostTimeSec": 213800.812628708,
+        "wallClockMs": 1796777761312,
+        "width": 2560,
+        "frame": 388
+      },
+      "firstFrame": 344
+    },
+    {
+      "stateId": 6,
+      "handId": "04-three-bet",
+      "type": "action",
+      "description": "Seat 6 folds",
+      "startMs": 1796777761335,
+      "endMs": 1796777762852,
+      "frames": 45,
+      "representative": {
+        "height": 1664,
+        "frame": 433,
+        "hostTimeSec": 213802.34405225,
+        "ptsSec": 14.734329751,
+        "wallClockMs": 1796777762844,
+        "width": 2560
+      },
+      "firstFrame": 389
+    },
+    {
+      "stateId": 7,
+      "handId": "04-three-bet",
+      "type": "action",
+      "description": "Seat 1 folds",
+      "startMs": 1796777762852,
+      "endMs": 1796777764368,
+      "frames": 44,
+      "representative": {
+        "height": 1664,
+        "ptsSec": 16.229810709,
+        "hostTimeSec": 213803.839533208,
+        "wallClockMs": 1796777764339,
+        "width": 2560,
+        "frame": 477
+      },
+      "firstFrame": 434
+    },
+    {
+      "stateId": 8,
+      "handId": "04-three-bet",
+      "type": "action",
+      "description": "Seat 2 folds",
+      "startMs": 1796777764368,
+      "endMs": 1796777765885,
+      "frames": 5,
+      "representative": {
+        "height": 1664,
+        "frame": 482,
+        "hostTimeSec": 213804.921016333,
+        "ptsSec": 17.311293834,
+        "wallClockMs": 1796777765420,
+        "width": 2560
+      },
+      "firstFrame": 478
+    },
+    {
+      "stateId": 9,
+      "handId": "04-three-bet",
+      "type": "action",
+      "description": "Seat 3 calls 600",
+      "startMs": 1796777765885,
+      "endMs": 1796777767401,
+      "frames": 4,
+      "representative": {
+        "height": 1664,
+        "ptsSec": 19.112032751,
+        "hostTimeSec": 213806.72175525,
+        "wallClockMs": 1796777767221,
+        "width": 2560,
+        "frame": 486
+      },
+      "firstFrame": 483
+    },
+    {
+      "stateId": 10,
+      "handId": "04-three-bet",
+      "type": "collect",
+      "description": "Bets collected into the pot: 1,950",
+      "startMs": 1796777767401,
+      "endMs": 1796777768909,
+      "frames": 3,
+      "representative": {
+        "height": 1664,
+        "ptsSec": 20.312020417,
+        "hostTimeSec": 213807.921742958,
+        "wallClockMs": 1796777768421,
+        "width": 2560,
+        "frame": 489
+      },
+      "firstFrame": 487
+    },
+    {
+      "stateId": 11,
+      "handId": "04-three-bet",
+      "type": "board",
+      "description": "flop dealt: Ac Td 6h",
+      "startMs": 1796777768909,
+      "endMs": 1796777770417,
+      "frames": 4,
+      "representative": {
+        "height": 1664,
+        "frame": 493,
+        "hostTimeSec": 213809.721928916,
+        "ptsSec": 22.112206417,
+        "wallClockMs": 1796777770221,
+        "width": 2560
+      },
+      "firstFrame": 490
+    },
+    {
+      "stateId": 12,
+      "handId": "04-three-bet",
+      "type": "action",
+      "description": "Seat 3 checks",
+      "startMs": 1796777770417,
+      "endMs": 1796777771926,
+      "frames": 3,
+      "representative": {
+        "height": 1664,
+        "frame": 496,
+        "hostTimeSec": 213810.922678125,
+        "ptsSec": 23.312955626,
+        "wallClockMs": 1796777771422,
+        "width": 2560
+      },
+      "firstFrame": 494
+    },
+    {
+      "stateId": 13,
+      "handId": "04-three-bet",
+      "type": "action",
+      "description": "Seat 5 bets to 1000",
+      "startMs": 1796777771926,
+      "endMs": 1796777773434,
+      "frames": 4,
+      "representative": {
+        "height": 1664,
+        "ptsSec": 25.110234917,
+        "hostTimeSec": 213812.719957416,
+        "wallClockMs": 1796777773219,
+        "width": 2560,
+        "frame": 500
+      },
+      "firstFrame": 497
+    },
+    {
+      "stateId": 14,
+      "handId": "04-three-bet",
+      "type": "action",
+      "description": "Seat 3 calls 1000",
+      "startMs": 1796777773434,
+      "endMs": 1796777774942,
+      "frames": 3,
+      "representative": {
+        "height": 1664,
+        "ptsSec": 26.313263084,
+        "hostTimeSec": 213813.922985583,
+        "wallClockMs": 1796777774422,
+        "width": 2560,
+        "frame": 503
+      },
+      "firstFrame": 501
+    },
+    {
+      "stateId": 15,
+      "handId": "04-three-bet",
+      "type": "collect",
+      "description": "Bets collected into the pot: 3,950",
+      "startMs": 1796777774942,
+      "endMs": 1796777776450,
+      "frames": 4,
+      "representative": {
+        "height": 1664,
+        "frame": 507,
+        "hostTimeSec": 213815.7222515,
+        "ptsSec": 28.112529001,
+        "wallClockMs": 1796777776221,
+        "width": 2560
+      },
+      "firstFrame": 504
+    },
+    {
+      "stateId": 16,
+      "handId": "04-three-bet",
+      "type": "board",
+      "description": "turn dealt: Ac Td 6h 6c",
+      "startMs": 1796777776450,
+      "endMs": 1796777777959,
+      "frames": 3,
+      "representative": {
+        "height": 1664,
+        "ptsSec": 29.313524375,
+        "hostTimeSec": 213816.923246916,
+        "wallClockMs": 1796777777422,
+        "width": 2560,
+        "frame": 510
+      },
+      "firstFrame": 508
+    },
+    {
+      "stateId": 17,
+      "handId": "04-three-bet",
+      "type": "action",
+      "description": "Seat 3 checks",
+      "startMs": 1796777777959,
+      "endMs": 1796777779467,
+      "frames": 4,
+      "representative": {
+        "height": 1664,
+        "frame": 514,
+        "hostTimeSec": 213818.721432125,
+        "ptsSec": 31.111709626,
+        "wallClockMs": 1796777779220,
+        "width": 2560
+      },
+      "firstFrame": 511
+    },
+    {
+      "stateId": 18,
+      "handId": "04-three-bet",
+      "type": "action",
+      "description": "Seat 5 checks",
+      "startMs": 1796777779467,
+      "endMs": 1796777780975,
+      "frames": 3,
+      "representative": {
+        "height": 1664,
+        "ptsSec": 32.311159417,
+        "hostTimeSec": 213819.920881916,
+        "wallClockMs": 1796777780420,
+        "width": 2560,
+        "frame": 517
+      },
+      "firstFrame": 515
+    },
+    {
+      "stateId": 19,
+      "handId": "04-three-bet",
+      "type": "board",
+      "description": "river dealt: Ac Td 6h 6c 2s",
+      "startMs": 1796777780975,
+      "endMs": 1796777782484,
+      "frames": 4,
+      "representative": {
+        "height": 1664,
+        "frame": 521,
+        "hostTimeSec": 213821.723101041,
+        "ptsSec": 34.113378542,
+        "wallClockMs": 1796777782222,
+        "width": 2560
+      },
+      "firstFrame": 518
+    },
+    {
+      "stateId": 20,
+      "handId": "04-three-bet",
+      "type": "action",
+      "description": "Seat 3 checks",
+      "startMs": 1796777782484,
+      "endMs": 1796777784000,
+      "frames": 3,
+      "representative": {
+        "height": 1664,
+        "ptsSec": 35.313105334,
+        "hostTimeSec": 213822.922827833,
+        "wallClockMs": 1796777783422,
+        "width": 2560,
+        "frame": 524
+      },
+      "firstFrame": 522
+    },
+    {
+      "stateId": 21,
+      "handId": "04-three-bet",
+      "type": "action",
+      "description": "Seat 5 checks",
+      "startMs": 1796777784000,
+      "endMs": 1796777785508,
+      "frames": 4,
+      "representative": {
+        "height": 1664,
+        "frame": 528,
+        "hostTimeSec": 213824.7241275,
+        "ptsSec": 37.114405001,
+        "wallClockMs": 1796777785223,
+        "width": 2560
+      },
+      "firstFrame": 525
+    },
+    {
+      "stateId": 22,
+      "handId": "04-three-bet",
+      "type": "showdown",
+      "description": "Showdown: seat 3 Two Pair, seat 5 Two Pair",
+      "startMs": 1796777785508,
+      "endMs": 1796777788525,
+      "frames": 6,
+      "representative": {
+        "height": 1664,
+        "ptsSec": 40.109605375,
+        "hostTimeSec": 213827.719327916,
+        "wallClockMs": 1796777788218,
+        "width": 2560,
+        "frame": 534
+      },
+      "firstFrame": 529
+    },
+    {
+      "stateId": 23,
+      "handId": "04-three-bet",
+      "type": "payout",
+      "description": "Payout: seat 5 wins 3950",
+      "startMs": 1796777788525,
+      "endMs": 1796777792278,
+      "frames": 7,
+      "representative": {
+        "height": 1664,
+        "frame": 541,
+        "hostTimeSec": 213831.319567541,
+        "ptsSec": 43.709845,
+        "wallClockMs": 1796777791818,
+        "width": 2560
+      },
+      "firstFrame": 535
+    }
+  ]
+}

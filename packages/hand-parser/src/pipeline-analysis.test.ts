@@ -30,16 +30,15 @@ Hero: raises 6 to 6
 Villain: calls 4
 
 *** FLOP *** [2c 7d Ks]
+Villain: checks
 Hero: bets 10
 Villain: calls 10
 
 *** TURN *** [2c 7d Ks] [3h]
-Hero: checks
 Villain: bets 20
 Hero: calls 20
 
 *** RIVER *** [2c 7d Ks 3h] [9s]
-Hero: checks
 Villain: bets 20
 Hero: calls 20
 
@@ -88,15 +87,15 @@ describe(
         expect(
           result.summary
         ).toEqual({
-          totalDecisionPoints: 5,
-          analyzedDecisionPoints: 5,
+          totalDecisionPoints: 4,
+          analyzedDecisionPoints: 4,
           skippedDecisionPoints: 0,
           callDecisions: 2
         });
 
         expect(
           result.decisions
-        ).toHaveLength(5);
+        ).toHaveLength(4);
 
         expect(
           result.decisions.every(

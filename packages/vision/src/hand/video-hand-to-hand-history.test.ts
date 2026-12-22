@@ -76,7 +76,7 @@ describe(
               seatIndex: 0,
               street: "preflop",
               type: "call",
-              amount: 100,
+              amount: 50,
               timestampSeconds: 12
             },
             {
@@ -194,7 +194,7 @@ describe(
             {
               playerId: "hero",
               type: "call",
-              amount: 100,
+              amount: 50,
               amountType: "total",
               street: "preflop"
             },
@@ -288,7 +288,9 @@ describe(
         ).toEqual({
           playerId: "hero",
           type: "call",
-          amount: 100,
+          // Engine actions carry the street contribution:
+          // total 50 minus the 25 small blind already posted.
+          amount: 25,
           street: "preflop"
         });
 
@@ -300,23 +302,23 @@ describe(
 
         expect(
           afterHeroCall.pot
-        ).toBe(150);
+        ).toBe(100);
 
         expect(
           afterHeroCall.currentBet
-        ).toBe(100);
+        ).toBe(50);
 
         expect(
           afterHeroCall.playerContributions
         ).toEqual({
-          hero: 100,
+          hero: 50,
           villain: 50
         });
 
         expect(
           afterHeroCall.totalContributions
         ).toEqual({
-          hero: 100,
+          hero: 50,
           villain: 50
         });
 
@@ -357,7 +359,7 @@ describe(
                 "call",
 
               amount:
-                100,
+                50,
 
               street:
                 "preflop"

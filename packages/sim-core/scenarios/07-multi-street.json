@@ -1,0 +1,101 @@
+{
+  "id": "07-multi-street",
+  "title": "Bets and calls on flop, turn and river",
+  "covers": [
+    "multiple betting streets",
+    "showdown"
+  ],
+  "smallBlind": 50,
+  "bigBlind": 100,
+  "seats": {
+    "1": [
+      "Hero",
+      10000
+    ],
+    "2": [
+      "Marlow",
+      10000
+    ],
+    "3": [
+      "Juniper",
+      10000
+    ],
+    "4": [
+      "Okafor",
+      10000
+    ],
+    "5": [
+      "Sasha",
+      10000
+    ],
+    "6": [
+      "Delgado",
+      10000
+    ]
+  },
+  "button": 6,
+  "hero": 1,
+  "hole": {
+    "1": "Jc4h",
+    "3": "AsKs",
+    "6": "9h9d"
+  },
+  "board": "Kh9s5c2dKc",
+  "actions": [
+    "s3 raise 300",
+    "s4 fold",
+    "s5 fold",
+    "s6 call",
+    "s1 fold",
+    "s2 fold",
+    "s3 bet 400",
+    "s6 call",
+    "s3 bet 900",
+    "s6 call",
+    "s3 bet 2000",
+    "s6 call"
+  ],
+  "expected": {
+    "endStreet": "river",
+    "showdown": true,
+    "board": "Kh 9s 5c 2d Kc",
+    "uncalled": [],
+    "pots": [
+      {
+        "amount": 7350,
+        "eligible": [
+          3,
+          6
+        ],
+        "winners": [
+          6
+        ]
+      }
+    ],
+    "payouts": {
+      "6": 7350
+    },
+    "finalStacks": {
+      "1": 9950,
+      "2": 9900,
+      "3": 6400,
+      "4": 10000,
+      "5": 10000,
+      "6": 13750
+    },
+    "labels": [
+      "Raise to 300",
+      "Fold",
+      "Fold",
+      "Call 300",
+      "Fold",
+      "Fold",
+      "Bet 400",
+      "Call 400",
+      "Bet 900",
+      "Call 900",
+      "Bet 2,000",
+      "Call 2,000"
+    ]
+  }
+}

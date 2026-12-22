@@ -1,0 +1,104 @@
+{
+  "id": "10-side-pot",
+  "title": "Three-way all-in with a side pot",
+  "covers": [
+    "side pot",
+    "all-in",
+    "showdown"
+  ],
+  "smallBlind": 50,
+  "bigBlind": 100,
+  "seats": {
+    "1": [
+      "Hero",
+      2000
+    ],
+    "2": [
+      "Marlow",
+      5000
+    ],
+    "3": [
+      "Juniper",
+      10000
+    ],
+    "4": [
+      "Okafor",
+      10000
+    ],
+    "5": [
+      "Sasha",
+      10000
+    ],
+    "6": [
+      "Delgado",
+      10000
+    ]
+  },
+  "button": 6,
+  "hero": 1,
+  "hole": {
+    "1": "AsAh",
+    "2": "KsKd",
+    "3": "QhQc"
+  },
+  "board": "Jd9c4h2s3d",
+  "actions": [
+    "s3 raise 300",
+    "s4 fold",
+    "s5 fold",
+    "s6 fold",
+    "s1 allin",
+    "s2 allin",
+    "s3 call"
+  ],
+  "expected": {
+    "endStreet": "river",
+    "showdown": true,
+    "board": "Jd 9c 4h 2s 3d",
+    "uncalled": [],
+    "pots": [
+      {
+        "amount": 6000,
+        "eligible": [
+          1,
+          2,
+          3
+        ],
+        "winners": [
+          1
+        ]
+      },
+      {
+        "amount": 6000,
+        "eligible": [
+          2,
+          3
+        ],
+        "winners": [
+          2
+        ]
+      }
+    ],
+    "payouts": {
+      "1": 6000,
+      "2": 6000
+    },
+    "finalStacks": {
+      "1": 6000,
+      "2": 6000,
+      "3": 5000,
+      "4": 10000,
+      "5": 10000,
+      "6": 10000
+    },
+    "labels": [
+      "Raise to 300",
+      "Fold",
+      "Fold",
+      "Fold",
+      "All-in 2,000",
+      "All-in 5,000",
+      "Call 4,700"
+    ]
+  }
+}

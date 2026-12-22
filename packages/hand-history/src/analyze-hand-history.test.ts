@@ -73,16 +73,16 @@ describe(
               board: [],
               actions: [
                 {
-                  playerId: "villain",
-                  type: "check",
-                  amount: 0,
+                  playerId: "hero",
+                  type: "call",
+                  amount: 1,
                   amountType: "contribution",
                   street: "preflop"
                 },
                 {
-                  playerId: "hero",
-                  type: "call",
-                  amount: 1,
+                  playerId: "villain",
+                  type: "check",
+                  amount: 0,
                   amountType: "contribution",
                   street: "preflop"
                 }
@@ -106,6 +106,13 @@ describe(
                 }
               ],
               actions: [
+                {
+                  playerId: "villain",
+                  type: "check",
+                  amount: 0,
+                  amountType: "contribution",
+                  street: "flop"
+                },
                 {
                   playerId: "hero",
                   type: "bet",
@@ -146,22 +153,22 @@ describe(
               actions: [
                 {
                   playerId: "villain",
-                  type: "check",
-                  amount: 0,
+                  type: "bet",
+                  amount: 20,
                   amountType: "contribution",
                   street: "turn"
                 },
                 {
                   playerId: "hero",
                   type: "raise",
-                  amount: 20,
+                  amount: 60,
                   amountType: "contribution",
                   street: "turn"
                 },
                 {
                   playerId: "villain",
                   type: "call",
-                  amount: 20,
+                  amount: 40,
                   amountType: "contribution",
                   street: "turn"
                 }
@@ -330,23 +337,16 @@ describe(
               board: [],
               actions: [
                 {
-                  playerId: "villain",
-                  type: "check",
-                  amount: 0,
-                  amountType: "contribution",
-                  street: "preflop"
-                },
-                {
                   playerId: "hero",
                   type: "raise",
-                  amount: 10,
+                  amount: 5,
                   amountType: "contribution",
                   street: "preflop"
                 },
                 {
                   playerId: "villain",
                   type: "call",
-                  amount: 8,
+                  amount: 4,
                   amountType: "contribution",
                   street: "preflop"
                 }
@@ -371,9 +371,16 @@ describe(
               ],
               actions: [
                 {
+                  playerId: "villain",
+                  type: "check",
+                  amount: 0,
+                  amountType: "contribution",
+                  street: "flop"
+                },
+                {
                   playerId: "hero",
                   type: "all_in",
-                  amount: 189,
+                  amount: 194,
                   amountType: "contribution",
                   street: "flop"
                 }

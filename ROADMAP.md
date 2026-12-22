@@ -1,3 +1,5 @@
+> **Superseded (2026-12-08).** This is the pre-audit plan, kept for history. Several items marked ✅ here were not verified on realistic input. Measured results are in [`docs/MILESTONES.md`](./docs/MILESTONES.md).
+
 # PokerVision Roadmap
 
 PokerVision is a modular poker analysis platform that converts hand histories, recorded video, and live poker gameplay into structured hands and deterministic decision analysis.
